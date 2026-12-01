@@ -225,6 +225,55 @@ button{font-family:inherit;cursor:pointer;color:white}
  .navbtn{font-size:10px}
  .resource{font-size:10px}
 }
+
+/* STARFORCE X - LAYOUT FIX */
+
+.layout {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.side {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #45eaff #101a35;
+  padding-bottom: 12px;
+}
+
+.side::-webkit-scrollbar {
+  width: 4px;
+}
+
+.side::-webkit-scrollbar-thumb {
+  background: #45eaff;
+  border-radius: 10px;
+}
+
+.center {
+  min-height: 0;
+}
+
+.bottom {
+  z-index: 6;
+}
+
+/* Better fit for short landscape screens */
+@media (max-height: 500px) {
+  .layout {
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
+
+  .panel {
+    padding: 8px;
+  }
+
+  .navbtn {
+    padding: 7px;
+  }
+}
 </style>
 </head>
 <body>
