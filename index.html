@@ -1,294 +1,100 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>STARFORCE X | Ultimate Edition</title>
+<title>STARFORCE X - Combat Edition 4.0</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@400;500;600;700&display=swap');
-
-:root{
- --cyan:#45eaff;
- --purple:#a855f7;
- --pink:#ed4ce9;
- --bg:#040713;
- --panel:#0c1530;
- --muted:#9eb3d5;
-}
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800;900&family=Rajdhani:wght@500;600;700&display=swap');
+:root{--c:#45eaff;--p:#a855f7;--bg:#040713;--panel:#111d3c}
 *{box-sizing:border-box}
-body{
- margin:0;background:var(--bg);color:#fff;
- font-family:Rajdhani,sans-serif;overflow:hidden;
-}
-button{font-family:inherit;color:white;cursor:pointer}
-button:active{transform:scale(.97)}
-#app{
- width:100%;height:100dvh;position:relative;overflow:hidden;
- background:radial-gradient(ellipse at 50% 65%,#26114d,#0b1230 48%,#030610);
-}
+body{margin:0;background:var(--bg);color:white;font-family:Rajdhani,sans-serif;overflow:hidden}
+button{color:white;font:700 13px Rajdhani;cursor:pointer}
+button:disabled{opacity:.45;cursor:not-allowed}
+#app{height:100dvh;width:100%;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 65%,#25114c,#0b1230 50%,#030610)}
 #stars{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.glow{
- position:absolute;width:50vw;height:50vw;max-width:600px;
- border-radius:50%;background:#7739e8;filter:blur(120px);
- opacity:.15;left:25%;top:15%;pointer-events:none;
-}
-.topbar{
- position:absolute;top:0;left:0;width:100%;height:65px;
- display:flex;align-items:center;justify-content:space-between;
- padding:0 3%;z-index:5;
- background:linear-gradient(#030611f5,transparent);
- border-bottom:1px solid #4d7caa33;
-}
-.logo{font:900 21px Orbitron;letter-spacing:2px}
-.logo span{color:var(--cyan)}
-.profile{display:flex;align-items:center;gap:9px}
-.avatar{
- width:36px;height:36px;border:1px solid var(--cyan);
- background:#162c50;border-radius:8px;
- display:grid;place-items:center;font-size:21px;
-}
-.pname{font-size:14px;font-weight:800}
-.rank{font-size:11px;color:var(--cyan)}
-.resources{display:flex;gap:8px}
-.resource{
- background:#111d39;border:1px solid #5c78a655;
- padding:7px 12px;border-radius:6px;
- color:#ffe39c;font-weight:800;font-size:14px;
-}
-.layout{
- position:absolute;inset:65px 0 43px;
- display:grid;grid-template-columns:190px minmax(0,1fr) 195px;
- gap:10px;padding:12px 2%;
- min-height:0;overflow:hidden;
-}
-.side{
- min-height:0;overflow-y:auto;overscroll-behavior:contain;
- display:flex;flex-direction:column;gap:9px;
- scrollbar-width:thin;scrollbar-color:var(--cyan) #101a35;
- padding-bottom:12px;z-index:2;
-}
-.side::-webkit-scrollbar{width:4px}
-.side::-webkit-scrollbar-thumb{background:var(--cyan)}
-.panel{
- padding:12px;border-radius:8px;
- border:1px solid #5877a755;
- background:linear-gradient(145deg,#14234bdc,#070d20ed);
- box-shadow:0 0 20px #0005;
-}
-.panel-title{
- font:700 11px Orbitron;letter-spacing:1.4px;
- color:var(--cyan);margin-bottom:10px;
-}
-.navbtn{
- width:100%;padding:10px 8px;margin:3px 0;
- background:#111e3d;border:1px solid transparent;
- border-radius:5px;text-align:left;
- font-size:14px;font-weight:700;transition:.2s;
-}
-.navbtn:hover,.navbtn.active{
- background:#18345a;border-color:var(--cyan);color:var(--cyan);
-}
-.small{font-size:12px;color:var(--muted)}
-.progress{height:6px;background:#293657;border-radius:8px;overflow:hidden;margin-top:6px}
-.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--purple),var(--cyan))}
-.mission{
- padding:8px 0;border-bottom:1px solid #ffffff20;
- font-size:14px;font-weight:700;
-}
-.mission small{display:block;color:var(--muted);font-size:11px}
-.center{
- position:relative;min-width:0;min-height:0;
- display:flex;align-items:center;justify-content:center;overflow:hidden;
-}
-.planet{
- position:absolute;width:min(36vw,360px);aspect-ratio:1;
- border-radius:50%;top:13%;left:50%;transform:translateX(-50%);
- background:radial-gradient(circle at 30% 28%,#b1a0ff,#5947aa 38%,#1a2457 70%,#090e25);
- box-shadow:inset -30px -20px 55px #000b,0 0 80px #794cff66;
-}
-.planet:after{
- content:"";position:absolute;width:145%;height:24%;
- border:8px solid #69dfff88;border-left-color:#a45aff;
- border-right-color:#4ceeff55;border-radius:50%;
- top:39%;left:-22%;transform:rotate(-18deg);
-}
-.ship-show{
- position:absolute;top:48%;left:50%;transform:translate(-50%,-50%);
- font-size:clamp(75px,12vw,140px);
- filter:drop-shadow(0 0 18px var(--cyan)) drop-shadow(0 0 35px var(--purple));
- animation:float 3s ease-in-out infinite;
-}
+.topbar{height:58px;position:absolute;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:0 3%;background:#030611dc;border-bottom:1px solid #527aa744}
+.logo{font:900 19px Orbitron;letter-spacing:2px}.logo span{color:var(--c)}
+.profile{display:flex;gap:9px;align-items:center}.avatar{font-size:22px;border:1px solid var(--c);padding:4px 8px;border-radius:7px;background:#172b50}
+.rank{font-size:11px;color:var(--c)}
+.resources{display:flex;gap:6px}.resource{background:#111d39;border:1px solid #5c78a655;padding:6px 9px;border-radius:5px;color:#ffe39c;font-weight:800}
+.layout{position:absolute;inset:58px 0 38px;display:grid;grid-template-columns:180px minmax(0,1fr) 185px;gap:9px;padding:10px 2%;overflow:hidden;min-height:0}
+.side{min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding-bottom:10px;scrollbar-width:thin;scrollbar-color:var(--c) #101a35}
+.panel{padding:11px;border:1px solid #5877a755;border-radius:8px;background:linear-gradient(145deg,#14234bdf,#070d20ee)}
+.ptitle{font:700 10px Orbitron;letter-spacing:1.3px;color:var(--c);margin-bottom:9px}
+.navbtn{width:100%;padding:9px 7px;margin:3px 0;text-align:left;background:#111e3d;border:1px solid transparent;border-radius:5px;font-size:13px}
+.navbtn:hover,.navbtn.active{border-color:var(--c);color:var(--c)}
+.small{font-size:11px;color:#a9bbd9}
+.progress{height:6px;background:#293657;border-radius:8px;overflow:hidden;margin-top:5px}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--p),var(--c))}
+.mission{padding:7px 0;border-bottom:1px solid #ffffff20;font-size:13px}
+.mission small{display:block;color:#a9bbd9}
+.center{position:relative;min-width:0;min-height:0;display:flex;justify-content:center;align-items:center;overflow:hidden}
+.planet{position:absolute;width:min(34vw,330px);aspect-ratio:1;border-radius:50%;top:13%;left:50%;transform:translateX(-50%);background:radial-gradient(circle at 30% 28%,#b1a0ff,#5947aa 40%,#1a2457 75%);box-shadow:inset -30px -20px 55px #000b,0 0 80px #794cff66}
+.planet:after{content:"";position:absolute;width:145%;height:24%;border:8px solid #69dfff88;border-left-color:#a45aff;border-radius:50%;top:39%;left:-22%;transform:rotate(-18deg)}
+.ship-show{position:absolute;top:49%;left:50%;transform:translate(-50%,-50%);font-size:clamp(70px,12vw,135px);filter:drop-shadow(0 0 20px var(--c));animation:float 3s ease-in-out infinite}
 @keyframes float{50%{transform:translate(-50%,-58%) rotate(3deg)}}
-.sector{
- position:absolute;top:8%;left:50%;transform:translateX(-50%);
- white-space:nowrap;font:700 11px Orbitron;letter-spacing:2px;color:#c5eaff;
-}
-.ship-info{
- position:absolute;bottom:18%;left:50%;transform:translateX(-50%);
- text-align:center;white-space:nowrap;
-}
-.ship-info h2{font:800 17px Orbitron;margin:0 0 5px}
-.ship-info p{color:var(--muted);font-size:12px;margin:0}
-.mainplay{
- position:absolute;bottom:3%;left:50%;transform:translateX(-50%);
- min-width:190px;padding:13px 25px;
- border:1px solid #a0faff;border-radius:5px;
- background:linear-gradient(100deg,#5527b9,#1265b9);
- font:800 15px Orbitron;letter-spacing:2px;
- box-shadow:0 0 25px #4a9dff66;
-}
-.mainplay:hover{filter:brightness(1.3)}
-.bottom{
- position:absolute;bottom:0;left:0;width:100%;height:43px;
- display:flex;align-items:center;justify-content:space-between;
- padding:0 3%;background:#050916f5;
- border-top:1px solid #5578aa44;z-index:6;
- font-size:11px;color:#91a6cb;
-}
-.bottom b{color:var(--cyan)}
-.screen{
- display:none;position:absolute;inset:0;z-index:10;
- background:radial-gradient(ellipse at center,#17194b,#030711 75%);
-}
-#gameScreen{background:#030713}
-#gameCanvas{display:block;width:100%;height:100%;touch-action:none}
-.gamehud{
- position:absolute;top:10px;left:12px;right:12px;
- display:flex;justify-content:space-between;pointer-events:none;
- font:700 12px Orbitron;
-}
-.hudbox{
- background:#09152ce8;padding:8px 12px;
- border:1px solid #4a95b9;border-radius:5px;
-}
-.hudbox button{pointer-events:auto;background:none;border:0;font-weight:800}
-#mobileControls{
- display:none;position:absolute;bottom:16px;left:0;width:100%;
- justify-content:space-between;padding:0 5%;pointer-events:none;
-}
-.touchgroup{display:flex;gap:10px;pointer-events:auto}
-.touchbtn{
- width:54px;height:54px;border-radius:50%;
- border:1px solid var(--cyan);background:#172c59d9;
- font-size:21px;touch-action:none;user-select:none;
-}
-.touchbtn:active{background:#7848c9}
-.gamecenter{
- position:absolute;inset:0;display:none;
- align-items:center;justify-content:center;
- background:#030611c9;text-align:center;padding:12px;
-}
-.gamecenter>div{
- background:#0e1937;border:1px solid var(--cyan);
- border-radius:10px;padding:25px;min-width:min(300px,90%);
- box-shadow:0 0 40px #7045ff66;
-}
-.gamecenter h1{font:800 23px Orbitron;color:var(--cyan)}
-.action{
- padding:10px 17px;background:linear-gradient(90deg,#5528bb,#1268b9);
- border:1px solid var(--cyan);border-radius:4px;
- font-weight:800;margin:5px;
-}
-.modal{
- position:absolute;inset:0;z-index:12;
- display:none;align-items:center;justify-content:center;
- background:#020511dc;padding:12px;
-}
-.modalbox{
- width:min(650px,96%);max-height:88%;
- overflow:auto;padding:21px;
- border:1px solid var(--cyan);border-radius:10px;
- background:linear-gradient(145deg,#18234d,#080e20);
- box-shadow:0 0 45px #5940ba66;
- scrollbar-width:thin;
-}
-.modalbox h2{font:800 20px Orbitron;color:var(--cyan)}
+.sector{position:absolute;top:8%;font:700 11px Orbitron;color:#c5eaff;letter-spacing:2px;text-align:center}
+.ship-info{position:absolute;bottom:17%;text-align:center;white-space:nowrap}
+.ship-info h2{font:800 16px Orbitron;margin:0 0 5px}.ship-info p{font-size:12px;color:#a9bbd9;margin:0}
+.mainplay{position:absolute;bottom:3%;padding:12px 25px;border:1px solid #a0faff;border-radius:5px;background:linear-gradient(100deg,#5527b9,#1265b9);font:800 14px Orbitron;box-shadow:0 0 25px #4a9dff66}
+.bottom{position:absolute;bottom:0;left:0;right:0;height:38px;background:#050916;border-top:1px solid #5578aa44;display:flex;justify-content:space-between;align-items:center;padding:0 3%;font-size:10px;color:#91a6cb;z-index:6}
+.bottom b{color:var(--c)}
+.screen{display:none;position:absolute;inset:0;z-index:10;background:#030713}
+#gameCanvas{width:100%;height:100%;display:block;touch-action:none}
+.gamehud{position:absolute;top:9px;left:10px;right:10px;display:flex;justify-content:space-between;gap:5px;pointer-events:none;font:700 11px Orbitron}
+.hudbox{background:#09152ce8;padding:7px 10px;border:1px solid #4a95b9;border-radius:5px}
+.hudbox button{pointer-events:auto;background:none;border:0}
+.hudhealth{color:#ff6e9d}
+#mobileControls{display:none;position:absolute;bottom:12px;left:0;right:0;justify-content:space-between;padding:0 4%;pointer-events:none}
+.touchgroup{display:flex;gap:9px;pointer-events:auto}
+.touchbtn{width:52px;height:52px;border-radius:50%;border:1px solid var(--c);background:#172c59d9;font-size:20px;touch-action:none;user-select:none}
+#powerNotice{position:absolute;top:80px;left:50%;transform:translateX(-50%);font:800 12px Orbitron;color:#9afaff;text-shadow:0 0 12px #00cfff;pointer-events:none;text-align:center}
+.gamecenter{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:#030611cf;text-align:center;padding:12px}
+.gamecenter>div{background:#0e1937;border:1px solid var(--c);border-radius:10px;padding:22px;min-width:min(320px,90%);box-shadow:0 0 40px #7045ff66}
+.gamecenter h1{font:800 22px Orbitron;color:var(--c)}
+.action{padding:10px 16px;background:linear-gradient(90deg,#5528bb,#1268b9);border:1px solid var(--c);border-radius:4px;margin:5px;font-weight:800}
+.modal{position:absolute;inset:0;z-index:12;display:none;align-items:center;justify-content:center;background:#020511dc;padding:12px}
+.modalbox{width:min(650px,96%);max-height:88%;overflow:auto;padding:19px;border:1px solid var(--c);border-radius:10px;background:linear-gradient(145deg,#18234d,#080e20);box-shadow:0 0 45px #5940ba66}
+.modalbox h2{font:800 19px Orbitron;color:var(--c)}
 .modalbox p{color:#b5c7e7}
 .close{float:right;background:none;border:0;font-size:23px}
-.galaxy-grid,.hangar-grid,.reward-grid{
- display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin-top:14px;
-}
-.zone-card,.ship-card,.reward-card{
- background:linear-gradient(145deg,#172957,#080e23);
- border:1px solid #45669a;border-radius:9px;padding:12px;
- transition:.2s;
-}
-.zone-card:hover,.ship-card:hover{border-color:var(--cyan);box-shadow:0 0 16px #45eaff44}
-.zone-icon,.ship-art{font-size:43px;text-align:center;padding:8px}
-.zone-card h3,.ship-card h3{
- font:700 12px Orbitron;color:var(--cyan);margin:5px 0;
-}
-.zone-card p,.ship-card p{font-size:12px;color:#aebfe0;margin:5px 0}
-.zone-card button,.ship-action{
- width:100%;padding:8px;margin-top:8px;
- border:1px solid var(--cyan);border-radius:4px;
- background:linear-gradient(90deg,#5529b5,#1266a9);font-weight:800;
-}
-.ship-stat{display:flex;justify-content:space-between;font-size:11px;margin-top:7px}
-.ship-statbar{height:5px;background:#263553;border-radius:8px;margin-top:3px;overflow:hidden}
-.ship-statbar i{display:block;height:100%;background:linear-gradient(90deg,var(--purple),var(--cyan))}
-.ability{font-size:11px;color:#d7a5ff;margin-top:7px}
-.option{
- width:100%;text-align:left;margin:6px 0;padding:12px;
- background:#111d3b;border:1px solid #445b83;border-radius:5px;
-}
-.option:hover{border-color:var(--cyan)}
-.reward-card{text-align:center}
-.reward-card b{display:block;color:var(--cyan);margin:7px}
-.statrow{display:flex;justify-content:space-between;padding:8px;border-bottom:1px solid #ffffff18}
-.tag{color:var(--cyan);font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:13px}
+.card{background:linear-gradient(145deg,#172957,#080e23);border:1px solid #45669a;border-radius:8px;padding:11px}
+.card h3{font:700 12px Orbitron;color:var(--c)}
+.card p{font-size:12px;color:#aebfe0}
+.card button{width:100%;padding:8px;margin-top:7px;background:#193d70;border:1px solid var(--c);border-radius:4px}
+.art{text-align:center;font-size:43px;padding:7px}
+.stat{display:flex;justify-content:space-between;font-size:11px;margin-top:6px}
+.bar{height:5px;background:#263553;border-radius:8px;margin-top:3px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--p),var(--c))}
+.option{width:100%;text-align:left;margin:5px 0;padding:11px;background:#111d3b;border:1px solid #445b83;border-radius:5px}
 @media(max-width:650px){
- .topbar{height:53px;padding:0 2%}
- .logo{font-size:15px;letter-spacing:1px}
- .layout{inset:53px 0 38px;grid-template-columns:105px minmax(0,1fr) 110px;gap:5px;padding:7px 1%}
- .panel{padding:7px}
- .panel-title{font-size:9px}
- .navbtn{font-size:11px;padding:8px 5px}
- .resources{gap:4px}.resource{padding:5px;font-size:11px}
- .profile .pname{display:none}
- .bottom{height:38px;font-size:9px}
- .ship-info h2{font-size:12px}
- .ship-info p{font-size:10px}
- .mainplay{min-width:145px;padding:9px 13px;font-size:11px}
- .mission{font-size:12px}
- .mission small{font-size:9px}
+ .topbar{height:51px;padding:0 2%}.logo{font-size:14px}
+ .layout{inset:51px 0 34px;grid-template-columns:96px minmax(0,1fr) 101px;gap:5px;padding:6px 1%}
+ .panel{padding:7px}.ptitle{font-size:9px}.navbtn{font-size:10px;padding:7px 4px}
+ .resources{gap:3px}.resource{padding:5px;font-size:10px}
+ .profile .pname{display:none}.bottom{height:34px;font-size:9px}
+ .mission{font-size:11px}.mission small{font-size:9px}
+ .ship-info h2{font-size:12px}.ship-info p{font-size:10px}
+ .mainplay{padding:9px 14px;font-size:11px}
  .planet{width:38vw}
 }
-@media(max-width:430px){
- .layout{grid-template-columns:90px minmax(0,1fr) 95px}
- .navbtn{font-size:10px}
- .resource{font-size:10px}
-}
+@media(max-width:420px){.layout{grid-template-columns:85px minmax(0,1fr) 90px}.navbtn{font-size:9px}}
 @media(max-height:500px){
- .layout{padding-top:5px;padding-bottom:5px}
- .panel{padding:8px}
- .navbtn{padding:7px}
- .planet{width:min(30vw,260px)}
- .ship-show{font-size:75px}
- .ship-info{bottom:17%}
+ .layout{padding-top:4px;padding-bottom:4px}.panel{padding:7px}
+ .planet{width:min(28vw,230px)}.ship-show{font-size:70px}
 }
-@media(orientation:portrait) and (max-width:600px){
- #rotateHint{display:flex}
-}
-#rotateHint{
- display:none;position:absolute;inset:0;z-index:20;
- background:#050817f5;align-items:center;justify-content:center;
- text-align:center;padding:25px;
-}
-#rotateHint div{font:700 16px Orbitron;color:var(--cyan)}
 </style>
 </head>
 <body>
 <div id="app">
-<canvas id="stars"></canvas><div class="glow"></div>
+<canvas id="stars"></canvas>
 
 <header class="topbar">
  <div class="logo">STARFORCE <span>X</span></div>
- <div class="profile">
-  <div class="avatar">🚀</div>
-  <div><div class="pname">COMMANDER</div><div class="rank">CADET • LEVEL <span id="level">1</span></div></div>
- </div>
+ <div class="profile"><div class="avatar">🚀</div>
+ <div><b class="pname">COMMANDER</b><div class="rank">LEVEL <span id="level">1</span></div></div></div>
  <div class="resources">
   <div class="resource">◈ <span id="coins">500</span></div>
   <div class="resource">✦ <span id="crystals">20</span></div>
@@ -296,276 +102,213 @@ button:active{transform:scale(.97)}
 </header>
 
 <main class="layout" id="lobby">
- <aside class="side">
-  <section class="panel">
-   <div class="panel-title">COMMAND CENTER</div>
-   <button class="navbtn active" onclick="showLobby()">⌂ HOME</button>
-   <button class="navbtn" onclick="openPanel('hangar')">🚀 HANGAR</button>
-   <button class="navbtn" onclick="openPanel('galaxy')">🌌 GALAXY MAP</button>
-   <button class="navbtn" onclick="openPanel('missions')">🎯 MISSIONS</button>
-   <button class="navbtn" onclick="openPanel('battlepass')">🎖 BATTLE PASS</button>
-   <button class="navbtn" onclick="openPanel('rewards')">🎁 REWARDS</button>
-   <button class="navbtn" onclick="openPanel('achievements')">🏆 ACHIEVEMENTS</button>
-   <button class="navbtn" onclick="openPanel('profile')">👤 PROFILE</button>
-   <button class="navbtn" onclick="openPanel('settings')">⚙ SETTINGS</button>
-  </section>
-  <section class="panel">
-   <div class="panel-title">COMMANDER STATUS</div>
-   <b id="commander">SPACE CADET</b>
-   <div class="small">XP <span id="xp">0</span> / 100</div>
-   <div class="progress"><i id="xpbar"></i></div>
-   <div class="small" style="margin-top:9px">BEST SCORE: <b id="best">0</b></div>
-  </section>
- </aside>
-
- <section class="center">
-  <div class="sector" id="sectorText">SECTOR 07 • NEBULA FRONTIER</div>
-  <div class="planet"></div>
-  <div class="ship-show" id="showShip">🚀</div>
-  <div class="ship-info">
-   <h2 id="shipTitle">NOVA STRIKER</h2>
-   <p id="shipDescription">BALANCED LIGHT FIGHTER</p>
-  </div>
-  <button class="mainplay" onclick="startGame()">▶ ENTER BATTLE</button>
+<aside class="side">
+ <section class="panel">
+  <div class="ptitle">COMMAND CENTER</div>
+  <button class="navbtn active" onclick="showLobby()">⌂ HOME</button>
+  <button class="navbtn" onclick="openPanel('hangar')">🚀 HANGAR</button>
+  <button class="navbtn" onclick="openPanel('galaxy')">🌌 GALAXY MAP</button>
+  <button class="navbtn" onclick="openPanel('weapons')">⚡ WEAPONS</button>
+  <button class="navbtn" onclick="openPanel('missions')">🎯 MISSIONS</button>
+  <button class="navbtn" onclick="openPanel('battlepass')">🎖 BATTLE PASS</button>
+  <button class="navbtn" onclick="openPanel('rewards')">🎁 REWARDS</button>
+  <button class="navbtn" onclick="openPanel('achievements')">🏆 ACHIEVEMENTS</button>
+  <button class="navbtn" onclick="openPanel('profile')">👤 PROFILE</button>
+  <button class="navbtn" onclick="openPanel('settings')">⚙ SETTINGS</button>
  </section>
+ <section class="panel">
+  <div class="ptitle">COMMANDER STATUS</div>
+  <b id="commander">SPACE CADET</b>
+  <p class="small">XP <span id="xp">0</span> / 100</p>
+  <div class="progress"><i id="xpbar"></i></div>
+  <p class="small">BEST SCORE: <b id="best">0</b></p>
+ </section>
+</aside>
 
- <aside class="side">
-  <section class="panel">
-   <div class="panel-title">DAILY MISSIONS</div>
-   <div class="mission">Destroy 10 enemies<small>Reward: 100 credits</small></div>
-   <div class="mission">Play 60 seconds<small>Reward: 150 credits</small></div>
-   <div class="mission">Score 500 points<small>Reward: 200 credits</small></div>
-   <button class="navbtn" onclick="openPanel('missions')">VIEW ALL MISSIONS →</button>
-  </section>
-  <section class="panel">
-   <div class="panel-title">GALAXY EVENT</div>
-   <b style="color:#dfc2ff">NEBULA INVASION</b>
-   <p class="small">Unknown forces detected in outer space.</p>
-   <div class="progress"><i style="width:65%"></i></div>
-   <p class="small">SECTOR THREAT: HIGH</p>
-  </section>
-  <section class="panel">
-   <div class="panel-title">QUICK ACCESS</div>
-   <button class="navbtn" onclick="openPanel('hangar')">✧ UPGRADE SHIP</button>
-   <button class="navbtn" onclick="openPanel('rewards')">🎁 DAILY REWARD</button>
-  </section>
- </aside>
+<section class="center">
+ <div class="sector" id="sectorText">SECTOR 07 • NEBULA FRONTIER</div>
+ <div class="planet"></div>
+ <div class="ship-show" id="showShip">🚀</div>
+ <div class="ship-info"><h2 id="shipTitle">NOVA STRIKER</h2><p id="shipDescription">BALANCED LIGHT FIGHTER</p></div>
+ <button class="mainplay" onclick="startGame()">▶ ENTER BATTLE</button>
+</section>
+
+<aside class="side">
+ <section class="panel">
+  <div class="ptitle">DAILY MISSIONS</div>
+  <div class="mission">Destroy 10 enemies<small>Reward: 100 credits</small></div>
+  <div class="mission">Complete 3 battles<small>Reward: 150 credits</small></div>
+  <div class="mission">Reach 500 points<small>Reward: 200 credits</small></div>
+  <button class="navbtn" onclick="openPanel('missions')">VIEW MISSIONS →</button>
+ </section>
+ <section class="panel">
+  <div class="ptitle">GALAXY EVENT</div>
+  <b style="color:#dfc2ff">NEBULA INVASION</b>
+  <p class="small">Unknown forces detected in outer space.</p>
+  <div class="progress"><i style="width:65%"></i></div>
+ </section>
+ <section class="panel">
+  <div class="ptitle">QUICK ACCESS</div>
+  <button class="navbtn" onclick="openPanel('weapons')">⚡ WEAPON LAB</button>
+  <button class="navbtn" onclick="openPanel('hangar')">✧ UPGRADE SHIP</button>
+ </section>
+</aside>
 </main>
 
-<footer class="bottom">
- <span>SERVER: <b>LOCAL ARCADE</b></span>
- <span>VERSION 3.0 • <b>BUILT BY ANSH KUMAR</b></span>
-</footer>
+<footer class="bottom"><span>SERVER: <b>LOCAL ARCADE</b></span><span>VERSION 4.0 • <b>BUILT BY ANSH KUMAR</b></span></footer>
 
 <section class="screen" id="gameScreen">
  <canvas id="gameCanvas"></canvas>
  <div class="gamehud">
-  <div class="hudbox">SCORE: <span id="score">0</span><br>LEVEL: <span id="gameLevel">1</span></div>
-  <div class="hudbox">❤️ <span id="health">100</span><br>◈ <span id="gameCoins">0</span></div>
+  <div class="hudbox">SCORE <span id="score">0</span><br>WAVE <span id="wave">1</span></div>
+  <div class="hudbox hudhealth">♥ <span id="health">100</span><br>SHIELD <span id="shield">0</span></div>
+  <div class="hudbox">COMBO x<span id="combo">1</span><br><span id="weaponName">LASER</span></div>
   <div class="hudbox"><button onclick="pauseGame()">Ⅱ PAUSE</button></div>
  </div>
+ <div id="powerNotice"></div>
  <div id="mobileControls">
   <div class="touchgroup">
    <button class="touchbtn" id="left">◀</button>
    <button class="touchbtn" id="right">▶</button>
   </div>
-  <div class="touchgroup"><button class="touchbtn" id="fire">✦</button></div>
+  <div class="touchgroup">
+   <button class="touchbtn" id="weaponBtn">⚡</button>
+   <button class="touchbtn" id="fire">✦</button>
+  </div>
  </div>
- <div class="gamecenter" id="pausePanel">
-  <div><h1>PAUSED</h1><p>Battle temporarily suspended</p>
-   <button class="action" onclick="resumeGame()">RESUME</button>
-   <button class="action" onclick="quitGame()">EXIT</button></div>
- </div>
- <div class="gamecenter" id="overPanel">
-  <div><h1>MISSION OVER</h1><p>YOUR SCORE: <b id="finalScore">0</b></p>
-   <p>REWARDS: <b id="finalCoins">0</b> credits</p>
-   <button class="action" onclick="startGame()">PLAY AGAIN</button>
-   <button class="action" onclick="quitGame()">LOBBY</button></div>
- </div>
+ <div class="gamecenter" id="pausePanel"><div><h1>PAUSED</h1><p>Battle suspended</p><button class="action" onclick="resumeGame()">RESUME</button><button class="action" onclick="quitGame()">EXIT</button></div></div>
+ <div class="gamecenter" id="overPanel"><div><h1>MISSION OVER</h1><p>SCORE: <b id="finalScore">0</b></p><p>REWARDS: <b id="finalCoins">0</b> credits</p><p id="resultMessage"></p><button class="action" onclick="startGame()">PLAY AGAIN</button><button class="action" onclick="quitGame()">LOBBY</button></div></div>
 </section>
 
-<div class="modal" id="modal">
- <div class="modalbox">
-  <button class="close" onclick="closePanel()">✕</button>
-  <div id="modalContent"></div>
- </div>
-</div>
-
-<div id="rotateHint"><div>📱<br><br>ROTATE YOUR DEVICE<br><br>STARFORCE X IS BEST PLAYED IN LANDSCAPE</div></div>
+<div class="modal" id="modal"><div class="modalbox"><button class="close" onclick="closePanel()">✕</button><div id="modalContent"></div></div></div>
 </div>
 
 <script>
-/* SAVE SYSTEM */
-const defaultData={
- coins:500,crystals:20,xp:0,best:0,ship:0,
- owned:[0],upgrades:0,claimedDate:"",
- claimedMissions:[],kills:0,battles:0
-};
+/* SAVE DATA */
+const defaults={coins:500,crystals:20,xp:0,best:0,ship:0,owned:[0],upgrades:0,claimedDate:"",claimedMissions:[],kills:0,battles:0,weapon:"laser",ownedWeapons:["laser"],weaponUpgrades:0};
 let data;
-try{
- data={...defaultData,...JSON.parse(localStorage.getItem("starforceSave")||"{}")};
-}catch(e){data={...defaultData};}
-data.owned=Array.isArray(data.owned)?data.owned:[0];
-data.claimedMissions=Array.isArray(data.claimedMissions)?data.claimedMissions:[];
-function save(){
- localStorage.setItem("starforceSave",JSON.stringify(data));
- updateUI();
-}
+try{data={...defaults,...JSON.parse(localStorage.getItem("starforceSave")||"{}")}}catch(e){data={...defaults}}
+if(!Array.isArray(data.owned))data.owned=[0];
+if(!Array.isArray(data.ownedWeapons))data.ownedWeapons=["laser"];
+if(!Array.isArray(data.claimedMissions))data.claimedMissions=[];
+function save(){localStorage.setItem("starforceSave",JSON.stringify(data));updateUI()}
 function updateUI(){
- document.getElementById("coins").textContent=data.coins;
- document.getElementById("crystals").textContent=data.crystals;
- document.getElementById("xp").textContent=data.xp;
- document.getElementById("level").textContent=Math.floor(data.xp/100)+1;
- document.getElementById("xpbar").style.width=(data.xp%100)+"%";
- document.getElementById("best").textContent=data.best;
- document.getElementById("commander").textContent=
-  ["SPACE CADET","STAR PILOT","GALAXY ACE","ELITE COMMANDER","LEGENDARY PILOT"][Math.min(4,Math.floor(data.xp/300))];
+ $("coins").textContent=data.coins;$("crystals").textContent=data.crystals;
+ $("xp").textContent=data.xp;$("level").textContent=Math.floor(data.xp/100)+1;
+ $("xpbar").style.width=(data.xp%100)+"%";$("best").textContent=data.best;
+ $("commander").textContent=["SPACE CADET","STAR PILOT","GALAXY ACE","ELITE COMMANDER","LEGENDARY PILOT"][Math.min(4,Math.floor(data.xp/300))];
 }
+function $(id){return document.getElementById(id)}
 updateUI();
 
 /* SHIPS */
 const ships=[
- {name:"NOVA STRIKER",emoji:"🚀",price:0,desc:"BALANCED LIGHT FIGHTER",speed:1,fireRate:12,hp:100,power:65,ability:"Balanced Combat"},
- {name:"PHANTOM X",emoji:"🛸",price:300,desc:"HIGH SPEED INTERCEPTOR",speed:1.35,fireRate:9,hp:85,power:80,ability:"Rapid Fire"},
- {name:"TITAN GUARD",emoji:"🛰️",price:500,desc:"HEAVY DEFENCE CLASS",speed:.8,fireRate:14,hp:160,power:95,ability:"Heavy Armour"},
- {name:"NEBULA RAY",emoji:"🚀",price:800,desc:"ELITE ENERGY FIGHTER",speed:1.15,fireRate:7,hp:110,power:100,ability:"Energy Burst"}
+ {name:"NOVA STRIKER",emoji:"🚀",price:0,desc:"BALANCED LIGHT FIGHTER",speed:1,fireRate:12,hp:100,power:65},
+ {name:"PHANTOM X",emoji:"🛸",price:300,desc:"HIGH SPEED INTERCEPTOR",speed:1.35,fireRate:9,hp:85,power:80},
+ {name:"TITAN GUARD",emoji:"🛰️",price:500,desc:"HEAVY DEFENCE CLASS",speed:.8,fireRate:14,hp:160,power:95},
+ {name:"NEBULA RAY",emoji:"🚀",price:800,desc:"ELITE ENERGY FIGHTER",speed:1.15,fireRate:7,hp:110,power:100}
 ];
 function refreshShip(){
- const s=ships[data.ship]||ships[0];
- document.getElementById("showShip").textContent=s.emoji;
- document.getElementById("shipTitle").textContent=s.name;
- document.getElementById("shipDescription").textContent=s.desc;
+ let s=ships[data.ship]||ships[0];
+ $("showShip").textContent=s.emoji;$("shipTitle").textContent=s.name;$("shipDescription").textContent=s.desc;
 }
 function selectShip(i){
  if(!data.owned.includes(i)){
-  if(data.coins<ships[i].price){alert("Not enough credits!");return;}
+  if(data.coins<ships[i].price){alert("Not enough credits!");return}
   data.coins-=ships[i].price;data.owned.push(i);
  }
  data.ship=i;save();refreshShip();openPanel("hangar");
 }
 
-/* GALAXY */
+/* GALAXY AND WEAPONS */
 const zones=[
- {name:"NEBULA FRONTIER",icon:"🌌",difficulty:"EASY",description:"Your first battle begins here.",multiplier:1},
- {name:"CRIMSON PLANET",icon:"🔴",difficulty:"MEDIUM",description:"Stronger enemy spacecraft.",multiplier:1.4},
- {name:"FROZEN MOON",icon:"🌑",difficulty:"HARD",description:"Survive the frozen battlefield.",multiplier:1.8},
- {name:"DARK SECTOR",icon:"☄️",difficulty:"ELITE",description:"The ultimate survival challenge.",multiplier:2.3}
+ {name:"NEBULA FRONTIER",icon:"🌌",difficulty:"EASY",mult:1},
+ {name:"CRIMSON PLANET",icon:"🔴",difficulty:"MEDIUM",mult:1.4},
+ {name:"FROZEN MOON",icon:"🌑",difficulty:"HARD",mult:1.8},
+ {name:"DARK SECTOR",icon:"☄️",difficulty:"ELITE",mult:2.3}
 ];
 let selectedZone=0;
-
-/* LOBBY */
-function showLobby(){
- document.getElementById("modal").style.display="none";
- document.getElementById("lobby").style.display="grid";
+const weapons=[
+ {id:"laser",name:"LASER",icon:"🔵",price:0,damage:1,rate:12,color:"#62efff",desc:"Balanced precision shots"},
+ {id:"plasma",name:"PLASMA CANNON",icon:"🟣",price:350,damage:3,rate:22,color:"#c46aff",desc:"Heavy explosive projectiles"},
+ {id:"beam",name:"ENERGY BEAM",icon:"⚡",price:700,damage:2,rate:5,color:"#ffe66d",desc:"Rapid energy strikes"}
+];
+function selectWeapon(id){
+ let w=weapons.find(x=>x.id===id);
+ if(!w)return;
+ if(!data.ownedWeapons.includes(id)){
+  if(data.coins<w.price){alert("Not enough credits!");return}
+  data.coins-=w.price;data.ownedWeapons.push(id);
+ }
+ data.weapon=id;save();openPanel("weapons");
 }
-function closePanel(){document.getElementById("modal").style.display="none";}
+
+/* MENU */
+function showLobby(){$("modal").style.display="none";$("lobby").style.display="grid"}
+function closePanel(){$("modal").style.display="none"}
 function openPanel(type){
- const content=document.getElementById("modalContent");
- let html="";
+ let h="";
  if(type==="hangar"){
-  html="<h2>🚀 ELITE SHIP HANGAR</h2><p>CHOOSE YOUR SPACECRAFT</p><div class='hangar-grid'>";
+  h="<h2>🚀 ELITE SHIP HANGAR</h2><p>SELECT YOUR SPACECRAFT</p><div class='grid'>";
   ships.forEach((s,i)=>{
-   const owned=data.owned.includes(i);
-   html+=`<div class="ship-card">
-    <div class="ship-art">${s.emoji}</div><h3>${s.name}</h3>
-    <p>${s.desc}</p>
-    <div class="ship-stat"><span>POWER</span><b>${s.power}%</b></div>
-    <div class="ship-statbar"><i style="width:${s.power}%"></i></div>
-    <div class="ship-stat"><span>SPEED</span><b>${Math.round(s.speed/1.35*100)}%</b></div>
-    <div class="ship-statbar"><i style="width:${Math.round(s.speed/1.35*100)}%"></i></div>
-    <div class="ship-stat"><span>HULL</span><b>${s.hp}%</b></div>
-    <div class="ship-statbar"><i style="width:${Math.min(100,s.hp/1.6)}%"></i></div>
-    <div class="ability">✦ ${s.ability}</div>
-    <button class="ship-action" onclick="selectShip(${i})">${data.ship===i?"✓ SELECTED":owned?"SELECT SHIP":"◈ "+s.price+" CREDITS"}</button>
-   </div>`;
+   let owned=data.owned.includes(i);
+   h+=`<div class="card"><div class="art">${s.emoji}</div><h3>${s.name}</h3><p>${s.desc}</p>
+   <div class="stat"><span>POWER</span><b>${s.power}%</b></div><div class="bar"><i style="width:${s.power}%"></i></div>
+   <div class="stat"><span>SPEED</span><b>${Math.round(s.speed/1.35*100)}%</b></div><div class="bar"><i style="width:${s.speed/1.35*100}%"></i></div>
+   <div class="stat"><span>HULL</span><b>${s.hp}</b></div><div class="bar"><i style="width:${Math.min(100,s.hp/1.6)}%"></i></div>
+   <button onclick="selectShip(${i})">${data.ship===i?"✓ SELECTED":owned?"SELECT":"◈ "+s.price+" CREDITS"}</button></div>`;
   });
-  html+="</div>";
-  html+=`<p>UPGRADE LEVEL: ${data.upgrades}</p>
-   <button class="action" onclick="upgradeShip()">UPGRADE SHIP • ${200+data.upgrades*150} ◈</button>`;
+  h+="</div><p>SHIP UPGRADE LEVEL: "+data.upgrades+"</p><button class='action' onclick='upgradeShip()'>UPGRADE • "+(200+data.upgrades*150)+" CREDITS</button>";
  }
  if(type==="galaxy"){
-  html="<h2>🌌 GALAXY MAP</h2><p>SELECT YOUR BATTLE DESTINATION</p><div class='galaxy-grid'>";
-  zones.forEach((z,i)=>{
-   html+=`<div class="zone-card"><div class="zone-icon">${z.icon}</div>
-    <h3>${z.name}</h3><p>DIFFICULTY: ${z.difficulty}</p>
-    <p>${z.description}</p>
-    <button onclick="selectZone(${i})">SELECT ZONE</button></div>`;
+  h="<h2>🌌 GALAXY MAP</h2><div class='grid'>";
+  zones.forEach((z,i)=>h+=`<div class="card"><div class="art">${z.icon}</div><h3>${z.name}</h3><p>DIFFICULTY: ${z.difficulty}</p><button onclick="selectZone(${i})">ENTER ZONE</button></div>`);
+  h+="</div>";
+ }
+ if(type==="weapons"){
+  h="<h2>⚡ WEAPON LAB</h2><p>SELECT YOUR PRIMARY WEAPON</p><div class='grid'>";
+  weapons.forEach(w=>{
+   let own=data.ownedWeapons.includes(w.id);
+   h+=`<div class="card"><div class="art">${w.icon}</div><h3>${w.name}</h3><p>${w.desc}</p><p>DAMAGE: ${w.damage} • RATE: ${w.rate}</p><button onclick="selectWeapon('${w.id}')">${data.weapon===w.id?"✓ EQUIPPED":own?"EQUIP":"◈ "+w.price+" CREDITS"}</button></div>`;
   });
-  html+="</div>";
+  h+="</div>";
  }
  if(type==="missions"){
-  const missions=[
-   ["kills","Destroy 10 enemies",10,100],
-   ["battles","Complete 3 battles",3,150],
-   ["best","Reach a score of 500",500,200]
-  ];
-  html="<h2>🎯 MISSIONS</h2><p>COMPLETE OBJECTIVES TO EARN CREDITS</p>";
-  missions.forEach((m,i)=>{
-   let value=m[0]==="best"?data.best:data[m[0]];
-   let done=value>=m[2];
-   html+=`<div class="option"><b>${m[1]}</b><br>
-    <span class="small">Progress: ${Math.min(value,m[2])}/${m[2]} • Reward ${m[3]} credits</span><br>
-    <button class="action" ${!done||data.claimedMissions.includes(i)?"disabled":""}
-     onclick="claimMission(${i},${m[3]})">${data.claimedMissions.includes(i)?"CLAIMED":done?"CLAIM REWARD":"IN PROGRESS"}</button></div>`;
+  let ms=[["kills","Destroy 10 enemies",10,100],["battles","Complete 3 battles",3,150],["best","Reach score 500",500,200]];
+  h="<h2>🎯 MISSIONS</h2>";
+  ms.forEach((m,i)=>{
+   let v=m[0]==="best"?data.best:data[m[0]],done=v>=m[2],claimed=data.claimedMissions.includes(i);
+   h+=`<div class="option"><b>${m[1]}</b><p>Progress: ${Math.min(v,m[2])}/${m[2]} • Reward ${m[3]} credits</p><button class="action" ${!done||claimed?"disabled":""} onclick="claimMission(${i},${m[3]})">${claimed?"CLAIMED":done?"CLAIM":"IN PROGRESS"}</button></div>`;
   });
  }
  if(type==="rewards"){
-  const today=new Date().toLocaleDateString();
-  html="<h2>🎁 DAILY REWARD</h2><p>COME BACK EACH DAY FOR MORE CREDITS</p>";
-  html+=`<div class="reward-card"><div style="font-size:45px">🎁</div><b>100 CREDITS</b>
-   <p>${data.claimedDate===today?"TODAY'S REWARD CLAIMED":"YOUR DAILY GIFT IS READY"}</p>
-   <button class="action" ${data.claimedDate===today?"disabled":""} onclick="claimDaily()">CLAIM REWARD</button></div>`;
+  let today=new Date().toLocaleDateString();
+  h=`<h2>🎁 DAILY REWARD</h2><div class="card"><div class="art">🎁</div><h3>100 CREDITS</h3><p>${data.claimedDate===today?"Already claimed today":"Your daily gift is ready"}</p><button onclick="claimDaily()" ${data.claimedDate===today?"disabled":""}>CLAIM REWARD</button></div>`;
  }
  if(type==="battlepass"){
-  const tier=Math.floor(data.xp/100);
-  html="<h2>🎖 STAR PASS</h2><p>PLAY BATTLES TO EARN XP AND UNLOCK REWARDS</p>";
-  for(let i=1;i<=10;i++){
-   html+=`<div class="option"><b>LEVEL ${i}</b> — ${i%2?"◈ 100 CREDITS":"✦ 5 CRYSTALS"}<br>
-    <span class="small">${tier>=i?"✓ UNLOCKED":"🔒 REACH "+i*100+" XP"}</span></div>`;
-  }
+  h="<h2>🎖 STAR PASS</h2><p>Earn XP by playing battles.</p>";
+  for(let i=1;i<=10;i++)h+=`<div class="option"><b>LEVEL ${i}</b> — ${i%2?"100 CREDITS":"5 CRYSTALS"}<br><span class="small">${data.xp>=i*100?"✓ UNLOCKED":"🔒 "+i*100+" XP REQUIRED"}</span></div>`;
  }
  if(type==="achievements"){
-  html="<h2>🏆 ACHIEVEMENTS</h2>";
-  const list=[
-   ["FIRST FLIGHT",data.battles>=1,"Complete your first battle"],
-   ["STAR PILOT",data.best>=500,"Reach 500 points"],
-   ["SPACE COLLECTOR",data.coins>=1000,"Hold 1,000 credits"],
-   ["DESTROYER",data.kills>=50,"Destroy 50 enemies"]
-  ];
-  list.forEach(a=>html+=`<div class="option">${a[1]?"🏆":"🔒"} <b>${a[0]}</b><br><span class="small">${a[2]}</span></div>`);
+  h="<h2>🏆 ACHIEVEMENTS</h2>";
+  [["FIRST FLIGHT",data.battles>=1],["STAR PILOT",data.best>=500],["DESTROYER",data.kills>=50],["COLLECTOR",data.coins>=1000]].forEach(a=>h+=`<div class="option">${a[1]?"🏆":"🔒"} ${a[0]}</div>`);
  }
  if(type==="profile"){
-  html="<h2>👤 COMMANDER PROFILE</h2>";
-  html+=`<div class="statrow"><span>Rank</span><b>${document.getElementById("commander").textContent}</b></div>
-   <div class="statrow"><span>XP</span><b>${data.xp}</b></div>
-   <div class="statrow"><span>Best score</span><b>${data.best}</b></div>
-   <div class="statrow"><span>Battles</span><b>${data.battles}</b></div>
-   <div class="statrow"><span>Enemies destroyed</span><b>${data.kills}</b></div>
-   <div class="statrow"><span>Ships owned</span><b>${data.owned.length}</b></div>`;
+  h=`<h2>👤 COMMANDER PROFILE</h2><div class="option">RANK: ${$("commander").textContent}</div><div class="option">XP: ${data.xp}</div><div class="option">BEST SCORE: ${data.best}</div><div class="option">BATTLES: ${data.battles}</div><div class="option">ENEMIES: ${data.kills}</div><div class="option">SHIPS: ${data.owned.length}</div>`;
  }
  if(type==="settings"){
-  html="<h2>⚙ SETTINGS</h2><p>GAME OPTIONS</p>";
-  html+=`<button class="option" onclick="toggleSound()">♫ SOUND: ${soundOn?"ON":"OFF"}</button>
-   <button class="option" onclick="toggleFullscreen()">⛶ FULLSCREEN</button>
-   <button class="option" onclick="resetSave()">RESET ALL LOCAL PROGRESS</button>
-   <p class="small">Progress is saved in this browser on this device.</p>`;
+  h=`<h2>⚙ SETTINGS</h2><button class="option" onclick="toggleSound()">♫ SOUND: ${soundOn?"ON":"OFF"}</button><button class="option" onclick="toggleFullscreen()">⛶ FULLSCREEN</button><button class="option" onclick="resetSave()">RESET LOCAL PROGRESS</button><p class="small">Progress is saved in this browser.</p>`;
  }
- content.innerHTML=html;
- document.getElementById("modal").style.display="flex";
+ $("modalContent").innerHTML=h;$("modal").style.display="flex";
 }
-function selectZone(i){
- selectedZone=i;
- document.getElementById("sectorText").textContent="SECTOR "+(i+7)+" • "+zones[i].name;
- closePanel();startGame();
-}
+function selectZone(i){selectedZone=i;$("sectorText").textContent="SECTOR "+(i+7)+" • "+zones[i].name;closePanel();startGame()}
 function upgradeShip(){
- const price=200+data.upgrades*150;
- if(data.coins<price){alert("Not enough credits!");return;}
+ let price=200+data.upgrades*150;
+ if(data.coins<price){alert("Not enough credits!");return}
  data.coins-=price;data.upgrades++;save();openPanel("hangar");
 }
 function claimDaily(){
- const today=new Date().toLocaleDateString();
- if(data.claimedDate===today)return;
+ let today=new Date().toLocaleDateString();if(data.claimedDate===today)return;
  data.claimedDate=today;data.coins+=100;save();openPanel("rewards");
 }
 function claimMission(i,reward){
@@ -573,9 +316,7 @@ function claimMission(i,reward){
  data.claimedMissions.push(i);data.coins+=reward;save();openPanel("missions");
 }
 function resetSave(){
- if(confirm("Are you sure? All local progress will be erased.")){
-  localStorage.removeItem("starforceSave");location.reload();
- }
+ if(confirm("Erase all game progress on this browser?")){localStorage.removeItem("starforceSave");location.reload()}
 }
 
 /* AUDIO */
@@ -584,260 +325,264 @@ function beep(freq=500,duration=.07){
  if(!soundOn)return;
  try{
   audioContext=audioContext||new(window.AudioContext||window.webkitAudioContext)();
-  const osc=audioContext.createOscillator(),gain=audioContext.createGain();
-  osc.frequency.value=freq;osc.type="sine";
-  gain.gain.value=.045;osc.connect(gain);gain.connect(audioContext.destination);
-  osc.start();gain.gain.exponentialRampToValueAtTime(.001,audioContext.currentTime+duration);
-  osc.stop(audioContext.currentTime+duration);
+  const o=audioContext.createOscillator(),g=audioContext.createGain();
+  o.frequency.value=freq;g.gain.value=.035;o.connect(g);g.connect(audioContext.destination);
+  o.start();g.gain.exponentialRampToValueAtTime(.001,audioContext.currentTime+duration);o.stop(audioContext.currentTime+duration);
  }catch(e){}
 }
-function toggleSound(){soundOn=!soundOn;openPanel("settings");}
+function toggleSound(){soundOn=!soundOn;openPanel("settings")}
 function toggleFullscreen(){
  if(!document.fullscreenElement)document.documentElement.requestFullscreen?.();
  else document.exitFullscreen?.();
 }
 
 /* STAR BACKGROUND */
-const starCanvas=document.getElementById("stars"),starCtx=starCanvas.getContext("2d");
-let stars=[];
+const sc=$("stars"),sx=sc.getContext("2d");let starList=[];
 function resizeStars(){
- starCanvas.width=innerWidth*devicePixelRatio;
- starCanvas.height=innerHeight*devicePixelRatio;
- starCtx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
- stars=Array.from({length:150},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.5+.3,s:Math.random()*.5+.1}));
+ sc.width=innerWidth*devicePixelRatio;sc.height=innerHeight*devicePixelRatio;
+ sx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+ starList=Array.from({length:150},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,s:Math.random()*1.5+.3}));
 }
 function drawStars(){
- starCtx.clearRect(0,0,innerWidth,innerHeight);
- stars.forEach(s=>{
-  s.y+=s.s;if(s.y>innerHeight)s.y=0;
-  starCtx.fillStyle="rgba(180,220,255,.8)";
-  starCtx.fillRect(s.x,s.y,s.r,s.r);
- });
+ sx.clearRect(0,0,innerWidth,innerHeight);
+ starList.forEach(s=>{s.y+=s.s;if(s.y>innerHeight)s.y=0;sx.fillStyle="#b7dcff";sx.fillRect(s.x,s.y,1.5,1.5)});
  requestAnimationFrame(drawStars);
 }
-resizeStars();drawStars();
-addEventListener("resize",resizeStars);
+resizeStars();drawStars();addEventListener("resize",resizeStars);
 
-/* GAME ENGINE */
-const canvas=document.getElementById("gameCanvas"),ctx=canvas.getContext("2d");
-let W=0,H=0,running=false,paused=false;
-let player,bullets,enemies,enemyBullets,particles,gameStars;
-let score=0,health=100,gameCoin=0,frame=0,level=1;
-let boss=null,nextBossScore=600,lastShot=0;
-let keys={left:false,right:false,fire:false};
-let gameStartTime=0,activeShip=null;
+/* COMBAT ENGINE */
+const canvas=$("gameCanvas"),ctx=canvas.getContext("2d");
+let W=0,H=0,running=false,paused=false,frame=0;
+let player,shots,enemies,enemyShots,items,particles,boss;
+let score=0,health=100,shield=0,gameCoin=0,wave=1,combo=1,comboTimer=0;
+let lastShot=0,lastEnemy=0,nextBoss=600,bossNumber=0;
+let rapidUntil=0,shieldUntil=0,keys={left:false,right:false,fire:false};
+let activeShip,activeWeapon;
+let gameStars=[];
+let gameLoopId=0;
 function resizeGame(){
- const r=canvas.getBoundingClientRect();
- canvas.width=Math.max(1,r.width*devicePixelRatio);
- canvas.height=Math.max(1,r.height*devicePixelRatio);
- ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
- W=r.width;H=r.height;
+ let r=canvas.getBoundingClientRect();
+ canvas.width=Math.max(1,r.width*devicePixelRatio);canvas.height=Math.max(1,r.height*devicePixelRatio);
+ ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);W=r.width;H=r.height;
 }
 function startGame(){
- closePanel();
- document.getElementById("lobby").style.display="none";
- document.getElementById("gameScreen").style.display="block";
- document.getElementById("pausePanel").style.display="none";
- document.getElementById("overPanel").style.display="none";
- document.getElementById("mobileControls").style.display="flex";
+ closePanel();$("lobby").style.display="none";$("gameScreen").style.display="block";
+ $("pausePanel").style.display="none";$("overPanel").style.display="none";$("mobileControls").style.display="flex";
  resizeGame();
- activeShip=ships[data.ship]||ships[0];
- player={x:W/2,y:H-75,w:30,h:38,speed:6*activeShip.speed*(1+data.upgrades*.04)};
- bullets=[];enemies=[];enemyBullets=[];particles=[];
- score=0;health=activeShip.hp+data.upgrades*10;
- gameCoin=0;frame=0;level=1;boss=null;nextBossScore=600;
- gameStartTime=Date.now();
- gameStars=Array.from({length:90},()=>({x:Math.random()*W,y:Math.random()*H,s:Math.random()*2+.4}));
+ activeShip=ships[data.ship]||ships[0];activeWeapon=weapons.find(w=>w.id===data.weapon)||weapons[0];
+ player={x:W/2,y:H-75,speed:6*activeShip.speed*(1+data.upgrades*.04)};
+ shots=[];enemies=[];enemyShots=[];items=[];particles=[];boss=null;
+ score=0;health=activeShip.hp+data.upgrades*10;shield=0;gameCoin=0;wave=1;combo=1;comboTimer=0;
+ frame=0;lastShot=0;lastEnemy=0;nextBoss=600;bossNumber=0;rapidUntil=0;shieldUntil=0;
  keys={left:false,right:false,fire:false};
- updateHUD();running=true;paused=false;
- requestAnimationFrame(loop);
+ gameStars=Array.from({length:85},()=>({x:Math.random()*W,y:Math.random()*H,s:Math.random()*1.7+.4}));
+ $("weaponName").textContent=activeWeapon.name;$("powerNotice").textContent="";
+ updateHUD();running=true;paused=false;cancelAnimationFrame(gameLoopId);gameLoopId=requestAnimationFrame(loop);
 }
 function updateHUD(){
- document.getElementById("score").textContent=score;
- document.getElementById("health").textContent=Math.max(0,Math.ceil(health));
- document.getElementById("gameCoins").textContent=gameCoin;
- document.getElementById("gameLevel").textContent=level;
+ $("score").textContent=score;$("health").textContent=Math.max(0,Math.ceil(health));
+ $("shield").textContent=Math.ceil(shield);$("wave").textContent=wave;$("combo").textContent=combo;
 }
-function drawBackground(){
+function background(){
  ctx.fillStyle="#030713";ctx.fillRect(0,0,W,H);
- gameStars.forEach(s=>{
-  s.y+=s.s;if(s.y>H){s.y=0;s.x=Math.random()*W;}
-  ctx.fillStyle="#a9dfff";ctx.fillRect(s.x,s.y,1.5,1.5);
- });
+ gameStars.forEach(s=>{s.y+=s.s;if(s.y>H){s.y=0;s.x=Math.random()*W}ctx.fillStyle="#b9dfff";ctx.fillRect(s.x,s.y,1.5,1.5)});
 }
-function drawShip(x,y){
- ctx.save();ctx.translate(x,y);
- ctx.shadowBlur=20;ctx.shadowColor="#46eaff";
- ctx.fillStyle=data.ship===2?"#b5caff":data.ship===1?"#a77bff":"#6feaff";
- ctx.beginPath();ctx.moveTo(0,-22);ctx.lineTo(18,17);ctx.lineTo(0,10);ctx.lineTo(-18,17);ctx.closePath();ctx.fill();
- ctx.fillStyle="#b46bff";ctx.beginPath();ctx.moveTo(-5,12);ctx.lineTo(0,27+Math.random()*6);ctx.lineTo(5,12);ctx.fill();
- ctx.fillStyle="#172d63";ctx.beginPath();ctx.arc(0,-3,5,0,Math.PI*2);ctx.fill();
+function drawPlayer(){
+ ctx.save();ctx.translate(player.x,player.y);ctx.shadowBlur=20;ctx.shadowColor="#45eaff";
+ ctx.fillStyle=data.ship===2?"#b5caff":data.ship===1?"#b58aff":"#64eaff";
+ ctx.beginPath();ctx.moveTo(0,-23);ctx.lineTo(19,17);ctx.lineTo(0,10);ctx.lineTo(-19,17);ctx.closePath();ctx.fill();
+ ctx.fillStyle="#a85bff";ctx.beginPath();ctx.moveTo(-5,12);ctx.lineTo(0,28+Math.random()*5);ctx.lineTo(5,12);ctx.fill();
+ ctx.fillStyle="#172d63";ctx.beginPath();ctx.arc(0,-3,5,0,7);ctx.fill();
+ if(shield>0){ctx.strokeStyle="#55faff";ctx.lineWidth=3;ctx.beginPath();ctx.arc(0,0,31,0,7);ctx.stroke()}
  ctx.restore();
 }
 function drawEnemy(e){
- ctx.save();ctx.translate(e.x,e.y);
- ctx.shadowBlur=15;ctx.shadowColor=e.boss?"#ff48db":"#ff4cae";
- ctx.fillStyle=e.boss?"#c34aff":"#f14fbd";
- ctx.beginPath();
- ctx.moveTo(0,e.boss?28:16);ctx.lineTo(e.boss?38:22,-10);
- ctx.lineTo(0,-4);ctx.lineTo(e.boss?-38:-22,-10);ctx.closePath();ctx.fill();
- ctx.fillStyle="#ffeaff";ctx.fillRect(-4,-3,8,4);
+ ctx.save();ctx.translate(e.x,e.y);ctx.shadowBlur=15;ctx.shadowColor=e.color;ctx.fillStyle=e.color;
+ if(e.type===0){
+  ctx.beginPath();ctx.moveTo(0,18);ctx.lineTo(23,-9);ctx.lineTo(0,-3);ctx.lineTo(-23,-9);ctx.closePath();ctx.fill();
+ }else if(e.type===1){
+  ctx.fillRect(-17,-12,34,25);ctx.fillRect(-28,-4,12,9);ctx.fillRect(16,-4,12,9);
+ }else if(e.type===2){
+  ctx.beginPath();ctx.moveTo(0,21);ctx.lineTo(25,0);ctx.lineTo(0,-19);ctx.lineTo(-25,0);ctx.closePath();ctx.fill();
+ }else if(e.type===3){
+  ctx.beginPath();ctx.arc(0,0,17,0,7);ctx.fill();ctx.fillStyle="#fff";ctx.fillRect(-4,-3,8,6);
+ }else{
+  ctx.beginPath();ctx.moveTo(0,25);ctx.lineTo(30,-10);ctx.lineTo(0,-19);ctx.lineTo(-30,-10);ctx.closePath();ctx.fill();
+ }
  ctx.restore();
 }
-function explosion(x,y,color){
- for(let i=0;i<13;i++)particles.push({
-  x,y,vx:(Math.random()-.5)*6,vy:(Math.random()-.5)*6,life:25,color
- });
+function drawBoss(){
+ if(!boss)return;
+ ctx.save();ctx.translate(boss.x,boss.y);ctx.shadowBlur=30;ctx.shadowColor=boss.color;
+ ctx.fillStyle=boss.color;ctx.beginPath();
+ ctx.moveTo(0,35);ctx.lineTo(65,-10);ctx.lineTo(35,-25);ctx.lineTo(0,-12);ctx.lineTo(-35,-25);ctx.lineTo(-65,-10);ctx.closePath();ctx.fill();
+ ctx.fillStyle="#fff";ctx.fillRect(-6,-8,12,8);ctx.restore();
+ ctx.fillStyle="#441d50";ctx.fillRect(W/2-70,16,140,7);
+ ctx.fillStyle="#ff55d7";ctx.fillRect(W/2-70,16,140*Math.max(0,boss.hp/boss.max),7);
+}
+function burst(x,y,color){
+ for(let i=0;i<15;i++)particles.push({x,y,vx:(Math.random()-.5)*6,vy:(Math.random()-.5)*6,life:25,color});
+}
+function dropItem(x,y){
+ if(Math.random()>.23)return;
+ let types=["health","shield","rapid"];
+ let type=types[Math.floor(Math.random()*types.length)];
+ items.push({x,y,type,vy:2.1});
 }
 function spawnEnemy(){
- enemies.push({
-  x:25+Math.random()*Math.max(1,W-50),y:-25,
-  hp:1+Math.floor(level/5),boss:false,
-  speed:(1.3+level*.2)*zones[selectedZone].multiplier
- });
+ let type=Math.floor(Math.random()*5);
+ let hp=[1,2,2,3,4][type]+Math.floor(wave/5);
+ let color=["#ff59b0","#a45bff","#ff7755","#45eaff","#ffb84d"][type];
+ enemies.push({x:30+Math.random()*Math.max(1,W-60),y:-30,type,hp,max:hp,color,speed:(1.3+wave*.13+type*.16)*zones[selectedZone].mult});
 }
 function spawnBoss(){
- const hp=18+level*5+selectedZone*10;
- boss={x:W/2,y:65,hp,max:hp};
- beep(180,.3);
+ let types=[{name:"VOID DESTROYER",hp:35,color:"#b34cff"},{name:"CRIMSON TITAN",hp:55,color:"#ff4d76"},{name:"NEBULA OVERLORD",hp:80,color:"#4eeeff"}];
+ let t=types[bossNumber%3];boss={x:W/2,y:75,hp:t.hp+wave*8,max:t.hp+wave*8,color:t.color,name:t.name};
+ bossNumber++;$("powerNotice").textContent="⚠ BOSS INCOMING: "+boss.name;beep(160,.35);
+}
+function fire(){
+ let now=frame;
+ let rate=activeWeapon.rate;
+ if(now<rapidUntil)rate=Math.max(3,Math.floor(rate*.45));
+ rate=Math.max(3,rate-data.upgrades);
+ if(now-lastShot<rate)return;
+ lastShot=now;beep(600,.035);
+ if(activeWeapon.id==="laser"){
+  shots.push({x:player.x,y:player.y-23,vy:10,damage:1+data.weaponUpgrades,color:activeWeapon.color});
+ }else if(activeWeapon.id==="plasma"){
+  shots.push({x:player.x,y:player.y-23,vy:7,damage:3+data.weaponUpgrades,color:activeWeapon.color,r:5});
+ }else{
+  shots.push({x:player.x,y:player.y-23,vy:13,damage:2+data.weaponUpgrades,color:activeWeapon.color,r:3});
+ }
+}
+function hitPlayer(damage){
+ if(shield>0){shield=Math.max(0,shield-damage);beep(300,.04);return}
+ health-=damage;burst(player.x,player.y,"#ff579b");
+}
+function collectItem(it){
+ if(it.type==="health"){health=Math.min(activeShip.hp+data.upgrades*10,health+30);$("powerNotice").textContent="♥ HEALTH RESTORED"}
+ if(it.type==="shield"){shield=Math.min(100,shield+45);shieldUntil=frame+500;$("powerNotice").textContent="◈ SHIELD ACTIVATED"}
+ if(it.type==="rapid"){rapidUntil=frame+500;$("powerNotice").textContent="⚡ RAPID FIRE ACTIVATED"}
+ beep(850,.1);
 }
 function loop(){
  if(!running||paused)return;
- frame++;
- drawBackground();
+ frame++;background();
  if(keys.left)player.x-=player.speed;
  if(keys.right)player.x+=player.speed;
  player.x=Math.max(20,Math.min(W-20,player.x));
- if(keys.fire&&frame-lastShot>=Math.max(4,activeShip.fireRate-data.upgrades)){
-  bullets.push({x:player.x,y:player.y-23,s:9});
-  lastShot=frame;beep(650,.04);
+ if(keys.fire)fire();
+ if(frame-lastEnemy>Math.max(24,85-wave*5)){spawnEnemy();lastEnemy=frame}
+ if(score>=nextBoss&&!boss){spawnBoss();nextBoss+=1000}
+ if(frame%900===0)wave++;
+ if(frame%300===0&&wave<12)wave++;
+ if(frame%400===0&&Math.random()<.6){
+  items.push({x:25+Math.random()*(W-50),y:-10,type:["health","shield","rapid"][Math.floor(Math.random()*3)],vy:2});
  }
- if(frame%Math.max(25,85-level*5)===0)spawnEnemy();
- if(score>=nextBossScore&&!boss){
-  spawnBoss();nextBossScore+=900;
- }
- if(score>=level*1000)level++;
- bullets.forEach(b=>b.y-=b.s);
- bullets=bullets.filter(b=>b.y>-10);
+ shots.forEach(s=>s.y-=s.vy);
+ shots=shots.filter(s=>s.y>-20);
  enemies.forEach(e=>e.y+=e.speed);
  if(boss){
   boss.x=W/2+Math.sin(frame*.025)*W*.25;
-  if(frame%75===0)enemyBullets.push({x:boss.x,y:boss.y+20,s:4});
+  if(frame%65===0)enemyShots.push({x:boss.x,y:boss.y+24,vy:4+wave*.1});
  }
- enemyBullets.forEach(b=>b.y+=b.s);
- enemyBullets=enemyBullets.filter(b=>b.y<H+20);
+ enemyShots.forEach(b=>b.y+=b.vy);
  for(let i=enemies.length-1;i>=0;i--){
-  const e=enemies[i];
-  let hit=false;
-  for(let j=bullets.length-1;j>=0;j--){
-   const b=bullets[j];
-   if(Math.abs(b.x-e.x)<23&&Math.abs(b.y-e.y)<25){
-    bullets.splice(j,1);e.hp--;explosion(b.x,b.y,"#56eaff");hit=true;break;
+  let e=enemies[i],destroyed=false;
+  for(let j=shots.length-1;j>=0;j--){
+   let s=shots[j];
+   if(Math.abs(s.x-e.x)<26&&Math.abs(s.y-e.y)<25){
+    e.hp-=s.damage;burst(s.x,s.y,s.color);shots.splice(j,1);
+    if(e.hp<=0){destroyed=true;break}
    }
   }
-  if(e.hp<=0){
-   score+=50;gameCoin+=10;data.kills++;
-   explosion(e.x,e.y,"#d65aff");enemies.splice(i,1);continue;
+  if(destroyed){
+   score+=50*combo;gameCoin+=10;data.kills++;combo=Math.min(10,combo+1);comboTimer=180;
+   burst(e.x,e.y,e.color);dropItem(e.x,e.y);enemies.splice(i,1);continue;
   }
-  if(e.y>H-85&&Math.abs(e.x-player.x)<30){
-   health-=12;explosion(e.x,e.y,"#ff55aa");enemies.splice(i,1);continue;
-  }
+  if(e.y>H-85&&Math.abs(e.x-player.x)<29){hitPlayer(12);enemies.splice(i,1);continue}
   if(e.y>H+30)enemies.splice(i,1);
  }
  if(boss){
-  for(let j=bullets.length-1;j>=0;j--){
-   const b=bullets[j];
-   if(Math.abs(b.x-boss.x)<43&&Math.abs(b.y-boss.y)<35){
-    bullets.splice(j,1);boss.hp--;explosion(b.x,b.y,"#65eaff");
+  for(let j=shots.length-1;j>=0;j--){
+   let s=shots[j];
+   if(Math.abs(s.x-boss.x)<65&&Math.abs(s.y-boss.y)<35){
+    boss.hp-=s.damage;shots.splice(j,1);burst(s.x,s.y,s.color);
    }
   }
   if(boss.hp<=0){
-   score+=500;gameCoin+=100;data.kills+=10;
-   explosion(boss.x,boss.y,"#e65aff");boss=null;beep(950,.3);
+   score+=500*combo;gameCoin+=150;data.kills+=10;data.crystals+=2;
+   burst(boss.x,boss.y,"#f06aff");boss=null;combo=Math.min(10,combo+2);comboTimer=220;
+   $("powerNotice").textContent="★ BOSS DEFEATED! +150 CREDITS";beep(950,.3);
   }
  }
- enemyBullets.forEach((b,i)=>{
-  if(Math.abs(b.x-player.x)<19&&Math.abs(b.y-player.y)<22){
-   health-=8;enemyBullets.splice(i,1);explosion(b.x,b.y,"#ff5599");
-  }
- });
- particles.forEach(p=>{
-  p.x+=p.vx;p.y+=p.vy;p.life--;
-  ctx.globalAlpha=Math.max(0,p.life/25);
-  ctx.fillStyle=p.color;ctx.fillRect(p.x,p.y,3,3);
- });
+ for(let i=enemyShots.length-1;i>=0;i--){
+  let b=enemyShots[i];
+  if(Math.abs(b.x-player.x)<19&&Math.abs(b.y-player.y)<22){hitPlayer(10);enemyShots.splice(i,1)}
+  else if(b.y>H+20)enemyShots.splice(i,1);
+ }
+ for(let i=items.length-1;i>=0;i--){
+  let it=items[i];it.y+=it.vy;
+  if(Math.abs(it.x-player.x)<26&&Math.abs(it.y-player.y)<28){collectItem(it);items.splice(i,1)}
+  else if(it.y>H+20)items.splice(i,1);
+ }
+ particles.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.life--;ctx.globalAlpha=Math.max(0,p.life/25);ctx.fillStyle=p.color;ctx.fillRect(p.x,p.y,3,3)});
  ctx.globalAlpha=1;particles=particles.filter(p=>p.life>0);
- bullets.forEach(b=>{
-  ctx.shadowBlur=12;ctx.shadowColor="#42eaff";
-  ctx.fillStyle="#7ffaff";ctx.fillRect(b.x-2,b.y,4,13);
- });
- enemyBullets.forEach(b=>{
-  ctx.fillStyle="#ff5ab5";ctx.fillRect(b.x-3,b.y,6,12);
- });
+ if(comboTimer>0)comboTimer--;else combo=1;
+ if(frame%60===0&&$("powerNotice").textContent.includes("ACTIVATED"))$("powerNotice").textContent="";
+ shots.forEach(s=>{ctx.shadowBlur=14;ctx.shadowColor=s.color;ctx.fillStyle=s.color;ctx.beginPath();ctx.arc(s.x,s.y,s.r||3,0,7);ctx.fill()});
  ctx.shadowBlur=0;
- enemies.forEach(drawEnemy);
- if(boss){
-  drawEnemy({...boss,boss:true});
-  ctx.fillStyle="#ff4ad5";ctx.fillRect(W/2-65,18,130,6);
-  ctx.fillStyle="#61eaff";ctx.fillRect(W/2-65,18,130*Math.max(0,boss.hp/boss.max),6);
- }
- drawShip(player.x,player.y);
- updateHUD();
- if(health<=0){endGame();return;}
- requestAnimationFrame(loop);
+ enemies.forEach(drawEnemy);drawBoss();
+ enemyShots.forEach(b=>{ctx.fillStyle="#ff5b9e";ctx.shadowBlur=10;ctx.shadowColor="#ff5b9e";ctx.fillRect(b.x-3,b.y,6,12)});
+ ctx.shadowBlur=0;
+ items.forEach(it=>{ctx.font="23px sans-serif";ctx.fillText(it.type==="health"?"♥":it.type==="shield"?"◈":"⚡",it.x,it.y)});
+ drawPlayer();updateHUD();
+ if(health<=0){endGame();return}
+ gameLoopId=requestAnimationFrame(loop);
 }
 function endGame(){
- running=false;
- const reward=Math.floor(score/30)+gameCoin;
- data.coins+=reward;data.xp+=Math.floor(score/10);
- data.best=Math.max(data.best,score);data.battles++;
- save();
- document.getElementById("finalScore").textContent=score;
- document.getElementById("finalCoins").textContent=reward;
- document.getElementById("overPanel").style.display="flex";
+ running=false;cancelAnimationFrame(gameLoopId);
+ let reward=Math.floor(score/30)+gameCoin;
+ data.coins+=reward;data.xp+=Math.floor(score/10);data.best=Math.max(data.best,score);data.battles++;
+ save();$("finalScore").textContent=score;$("finalCoins").textContent=reward;
+ $("resultMessage").textContent=bossNumber?"Boss encounters: "+bossNumber:"Keep training, Commander!";
+ $("overPanel").style.display="flex";
 }
-function pauseGame(){
- if(!running)return;
- paused=true;document.getElementById("pausePanel").style.display="flex";
-}
+function pauseGame(){if(!running)return;paused=true;$("pausePanel").style.display="flex"}
 function resumeGame(){
- document.getElementById("pausePanel").style.display="none";
- paused=false;requestAnimationFrame(loop);
+ $("pausePanel").style.display="none";paused=false;gameLoopId=requestAnimationFrame(loop);
 }
 function quitGame(){
- running=false;paused=false;
+ running=false;paused=false;cancelAnimationFrame(gameLoopId);
  keys={left:false,right:false,fire:false};
- document.getElementById("gameScreen").style.display="none";
- document.getElementById("mobileControls").style.display="none";
- document.getElementById("lobby").style.display="grid";
+ $("gameScreen").style.display="none";$("lobby").style.display="grid";$("mobileControls").style.display="none";
 }
 
-/* KEYBOARD */
+/* PC CONTROLS */
 addEventListener("keydown",e=>{
  if(["ArrowLeft","ArrowRight"," "].includes(e.key))e.preventDefault();
- if(e.key==="ArrowLeft"||e.key==="a"||e.key==="A")keys.left=true;
- if(e.key==="ArrowRight"||e.key==="d"||e.key==="D")keys.right=true;
+ if(e.key==="ArrowLeft"||e.key.toLowerCase()==="a")keys.left=true;
+ if(e.key==="ArrowRight"||e.key.toLowerCase()==="d")keys.right=true;
  if(e.key===" ")keys.fire=true;
+ if(e.key.toLowerCase()==="q"&&running){let i=weapons.findIndex(w=>w.id===data.weapon);let owned=weapons.filter(w=>data.ownedWeapons.includes(w.id));let n=owned[(owned.findIndex(w=>w.id===data.weapon)+1)%owned.length];data.weapon=n.id;activeWeapon=n;$("weaponName").textContent=n.name;beep(700,.05)}
  if(e.key==="Escape"&&running)paused?resumeGame():pauseGame();
 });
 addEventListener("keyup",e=>{
- if(e.key==="ArrowLeft"||e.key==="a"||e.key==="A")keys.left=false;
- if(e.key==="ArrowRight"||e.key==="d"||e.key==="D")keys.right=false;
+ if(e.key==="ArrowLeft"||e.key.toLowerCase()==="a")keys.left=false;
+ if(e.key==="ArrowRight"||e.key.toLowerCase()==="d")keys.right=false;
  if(e.key===" ")keys.fire=false;
 });
 function bindTouch(id,key){
- const el=document.getElementById(id);
- el.addEventListener("pointerdown",e=>{
-  e.preventDefault();keys[key]=true;
-  try{el.setPointerCapture(e.pointerId);}catch(err){}
- });
- ["pointerup","pointercancel","lostpointercapture"].forEach(ev=>
-  el.addEventListener(ev,()=>keys[key]=false));
+ let el=$(id);
+ el.addEventListener("pointerdown",e=>{e.preventDefault();keys[key]=true;try{el.setPointerCapture(e.pointerId)}catch(err){}});
+ ["pointerup","pointercancel","lostpointercapture"].forEach(ev=>el.addEventListener(ev,()=>keys[key]=false));
 }
-bindTouch("left","left");
-bindTouch("right","right");
-bindTouch("fire","fire");
-
+bindTouch("left","left");bindTouch("right","right");bindTouch("fire","fire");
+$("weaponBtn").addEventListener("click",()=>{
+ let owned=weapons.filter(w=>data.ownedWeapons.includes(w.id));
+ let i=owned.findIndex(w=>w.id===data.weapon);activeWeapon=owned[(i+1)%owned.length];
+ data.weapon=activeWeapon.id;$("weaponName").textContent=activeWeapon.name;beep(700,.05);
+});
 refreshShip();
 </script>
 </body>
