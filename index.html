@@ -1,0 +1,670 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>STARFORCE X | Galaxy Combat</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@400;500;600;700&display=swap');
+
+:root {
+ --cyan:#45eaff;
+ --purple:#a855f7;
+ --pink:#ec48e8;
+ --bg:#050713;
+ --panel:rgba(10,17,42,.86);
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:var(--bg);color:white;
+ font-family:'Rajdhani',sans-serif;overflow:hidden;
+}
+button{font-family:inherit;cursor:pointer;color:white}
+#app{
+ height:100dvh;width:100%;position:relative;overflow:hidden;
+ background:radial-gradient(ellipse at 50% 65%,#21104b 0%,#0a1230 40%,#030610 100%);
+}
+#stars{position:absolute;inset:0;width:100%;height:100%}
+.glow{
+ position:absolute;width:48vw;height:48vw;max-width:650px;
+ max-height:650px;border-radius:50%;
+ background:#6c27d6;filter:blur(110px);opacity:.13;
+ left:25%;top:20%;pointer-events:none;
+}
+.topbar{
+ position:absolute;top:0;left:0;width:100%;height:65px;
+ padding:0 3%;display:flex;align-items:center;justify-content:space-between;
+ background:linear-gradient(180deg,rgba(2,5,17,.96),transparent);
+ z-index:5;border-bottom:1px solid #4a70a333;
+}
+.logo{font:900 21px Orbitron;letter-spacing:3px;color:white}
+.logo span{color:var(--cyan)}
+.profile{display:flex;align-items:center;gap:9px}
+.avatar{
+ width:34px;height:34px;border:1px solid var(--cyan);
+ border-radius:8px;background:#162d54;display:grid;place-items:center;
+ font-size:20px;
+}
+.pname{font-weight:700;font-size:14px}
+.rank{color:var(--cyan);font-size:11px}
+.resources{display:flex;gap:10px}
+.resource{
+ background:#101a35;border:1px solid #5065a755;
+ padding:6px 12px;border-radius:5px;font-weight:700;
+ font-size:14px;color:#ffe18a;
+}
+.resource span{color:var(--cyan)}
+.layout{
+ position:absolute;inset:65px 0 47px;
+ display:grid;grid-template-columns:190px 1fr 195px;
+ gap:10px;padding:12px 2.2%;
+}
+.side{display:flex;flex-direction:column;gap:9px;z-index:2}
+.panel{
+ background:linear-gradient(145deg,rgba(18,28,61,.9),rgba(5,10,26,.88));
+ border:1px solid #5578aa55;border-radius:8px;
+ padding:12px;backdrop-filter:blur(8px);
+ box-shadow:0 0 22px #0006;
+}
+.panel-title{
+ color:var(--cyan);font:700 11px Orbitron;
+ letter-spacing:1.5px;margin-bottom:10px;
+}
+.navbtn{
+ width:100%;padding:10px 9px;margin:3px 0;
+ border:1px solid transparent;background:#111c3a;
+ text-align:left;border-radius:4px;font-size:15px;
+ font-weight:700;transition:.2s;
+}
+.navbtn:hover,.navbtn.active{
+ border-color:var(--cyan);background:#173052;
+ color:var(--cyan);transform:translateX(3px);
+}
+.small{font-size:12px;color:#9eb1d5}
+.progress{height:6px;background:#263455;border-radius:10px;margin-top:6px;overflow:hidden}
+.progress i{display:block;height:100%;width:42%;background:linear-gradient(90deg,var(--purple),var(--cyan))}
+.center{
+ position:relative;display:flex;align-items:center;
+ justify-content:center;min-width:0;overflow:hidden;
+}
+.planet{
+ position:absolute;width:min(36vw,360px);aspect-ratio:1;
+ border-radius:50%;top:12%;left:50%;transform:translateX(-50%);
+ background:radial-gradient(circle at 32% 28%,#8a75e8,#3c368e 35%,#151c51 65%,#080d25 78%);
+ box-shadow:inset -30px -15px 55px #000b,0 0 80px #734bff66;
+}
+.planet:after{
+ content:"";position:absolute;width:145%;height:24%;
+ border:8px solid #6bdcff77;border-left-color:#9e6cff;
+ border-right-color:#4ceeff55;border-radius:50%;
+ top:40%;left:-22%;transform:rotate(-19deg);
+ box-shadow:0 0 22px #58bfff77;
+}
+.ship{
+ position:absolute;z-index:1;top:48%;left:50%;
+ transform:translate(-50%,-50%);
+ font-size:clamp(75px,12vw,135px);
+ filter:drop-shadow(0 0 20px #55eaff) drop-shadow(0 0 35px #a64aff);
+ animation:float 3s ease-in-out infinite;
+}
+@keyframes float{50%{transform:translate(-50%,-58%) rotate(2deg)}}
+.ship-name{
+ position:absolute;top:8%;left:50%;transform:translateX(-50%);
+ font:700 12px Orbitron;color:#b8eaff;letter-spacing:3px;white-space:nowrap;
+}
+.ship-info{
+ position:absolute;bottom:18%;left:50%;transform:translateX(-50%);
+ text-align:center;white-space:nowrap;
+}
+.ship-info h2{font:800 18px Orbitron;margin:0 0 4px}
+.ship-info p{color:#9ab2d7;margin:0;font-size:13px}
+.mainplay{
+ position:absolute;bottom:4%;left:50%;transform:translateX(-50%);
+ border:1px solid #8ffaff;background:linear-gradient(100deg,#4c25bd,#1265b9);
+ padding:12px 35px;border-radius:5px;font:800 16px Orbitron;
+ letter-spacing:2px;box-shadow:0 0 25px #4a9dff77;
+ min-width:180px;
+}
+.mainplay:hover{filter:brightness(1.3)}
+.mission{
+ padding:8px 0;border-bottom:1px solid #ffffff18;
+ font-weight:700;font-size:14px;
+}
+.mission small{display:block;color:#9cb1d5;font-size:11px}
+.claim{
+ background:#263b70;border:1px solid #647eea;
+ padding:5px 10px;border-radius:4px;margin-top:7px;
+ font-size:12px;
+}
+.bottom{
+ position:absolute;bottom:0;left:0;width:100%;height:47px;
+ display:flex;align-items:center;justify-content:space-between;
+ padding:0 3%;background:#050916eF;
+ border-top:1px solid #4a70a344;z-index:5;
+ font-size:12px;color:#8298c4;
+}
+.bottom b{color:var(--cyan)}
+.screen{
+ position:absolute;inset:0;z-index:10;display:none;
+ background:radial-gradient(ellipse at center,#17194b,#040711 75%);
+}
+#gameScreen{background:#030713}
+#gameCanvas{width:100%;height:100%;display:block}
+.gamehud{
+ position:absolute;top:12px;left:14px;right:14px;
+ display:flex;justify-content:space-between;pointer-events:none;
+ font:700 13px Orbitron;text-shadow:0 0 10px var(--cyan);
+}
+.hudbox{background:#09142bdc;padding:9px 13px;border:1px solid #3e82ac;border-radius:5px}
+.hudbox button{pointer-events:auto;background:none;border:0}
+.gamecenter{
+ position:absolute;inset:0;display:none;align-items:center;
+ justify-content:center;background:#030611c9;text-align:center;
+}
+.gamecenter>div{
+ background:#0d1734;border:1px solid var(--cyan);
+ border-radius:10px;padding:25px;min-width:260px;
+ box-shadow:0 0 45px #5e42ff55;
+}
+.gamecenter h1{font:800 25px Orbitron;color:var(--cyan)}
+.action{
+ padding:10px 17px;background:linear-gradient(90deg,#5425ba,#1269b9);
+ border:1px solid #64eaff;border-radius:4px;font-weight:800;margin:5px;
+}
+#mobileControls{
+ position:absolute;bottom:20px;left:0;width:100%;
+ display:none;justify-content:space-between;padding:0 6%;
+ pointer-events:none;
+}
+.touchgroup{display:flex;gap:9px;pointer-events:auto}
+.touchbtn{
+ width:52px;height:52px;border-radius:50%;
+ background:#18295bbd;border:1px solid #63dfff;
+ font-size:20px;touch-action:none;
+}
+.touchbtn:active{background:#8050c9}
+.modal{
+ position:absolute;inset:0;z-index:12;display:none;
+ align-items:center;justify-content:center;background:#020511db;padding:15px;
+}
+.modalbox{
+ width:min(440px,95%);max-height:85%;overflow:auto;
+ background:linear-gradient(145deg,#18204a,#080e20);
+ border:1px solid var(--cyan);border-radius:10px;padding:22px;
+ box-shadow:0 0 45px #5940ba66;
+}
+.modalbox h2{font:800 20px Orbitron;color:var(--cyan)}
+.modalbox p{color:#b5c7e7}
+.close{float:right;background:none;border:0;font-size:23px}
+.option{
+ width:100%;text-align:left;margin:6px 0;padding:12px;
+ background:#111d3b;border:1px solid #445b83;border-radius:5px;
+}
+.option:hover{border-color:var(--cyan)}
+@media(max-width:650px){
+ .topbar{height:53px;padding:0 2%}
+ .logo{font-size:15px;letter-spacing:1px}
+ .layout{inset:53px 0 38px;grid-template-columns:105px 1fr 110px;gap:5px;padding:7px 1%}
+ .panel{padding:7px}
+ .panel-title{font-size:9px}
+ .navbtn{font-size:12px;padding:8px 5px}
+ .resources{gap:4px}.resource{padding:5px;font-size:11px}
+ .profile .pname{display:none}
+ .bottom{height:38px;font-size:10px}
+ .planet{width:38vw}
+ .ship-info{bottom:19%}
+ .ship-info h2{font-size:12px}
+ .ship-info p{font-size:10px}
+ .mainplay{bottom:3%;padding:9px 18px;font-size:12px}
+ .mission{font-size:12px}
+ .mission small{font-size:9px}
+}
+@media(max-width:430px){
+ .layout{grid-template-columns:90px 1fr 95px}
+ .navbtn{font-size:10px}
+ .resource{font-size:10px}
+}
+</style>
+</head>
+<body>
+<div id="app">
+<canvas id="stars"></canvas>
+<div class="glow"></div>
+
+<header class="topbar">
+ <div class="logo">STARFORCE <span>X</span></div>
+ <div class="profile">
+  <div class="avatar">🚀</div>
+  <div><div class="pname">COMMANDER</div><div class="rank">CADET • LEVEL <span id="level">1</span></div></div>
+ </div>
+ <div class="resources">
+  <div class="resource">◈ <span id="coins">500</span></div>
+  <div class="resource">✦ <span id="crystals">20</span></div>
+ </div>
+</header>
+
+<main class="layout" id="lobby">
+ <aside class="side">
+  <section class="panel">
+   <div class="panel-title">MAIN MENU</div>
+   <button class="navbtn active" onclick="showLobby()">⌂ HOME</button>
+   <button class="navbtn" onclick="openPanel('hangar')">🚀 HANGAR</button>
+   <button class="navbtn" onclick="openPanel('missions')">🎯 MISSIONS</button>
+   <button class="navbtn" onclick="openPanel('rewards')">🎁 REWARDS</button>
+   <button class="navbtn" onclick="openPanel('achievements')">🏆 ACHIEVEMENTS</button>
+   <button class="navbtn" onclick="openPanel('settings')">⚙ SETTINGS</button>
+  </section>
+  <section class="panel">
+   <div class="panel-title">COMMANDER STATUS</div>
+   <b id="commander">SPACE CADET</b>
+   <div class="small">XP <span id="xp">0</span> / 100</div>
+   <div class="progress"><i id="xpbar"></i></div>
+   <div class="small" style="margin-top:9px">BEST SCORE: <b id="best">0</b></div>
+  </section>
+ </aside>
+
+ <section class="center">
+  <div class="ship-name">SECTOR 07 • NEBULA FRONTIER</div>
+  <div class="planet"></div>
+  <div class="ship" id="showShip">🚀</div>
+  <div class="ship-info">
+   <h2 id="shipTitle">NOVA STRIKER</h2>
+   <p id="shipDescription">CLASS: LIGHT FIGHTER • READY FOR BATTLE</p>
+  </div>
+  <button class="mainplay" onclick="startGame()">▶ ENTER BATTLE</button>
+ </section>
+
+ <aside class="side">
+  <section class="panel">
+   <div class="panel-title">DAILY MISSIONS</div>
+   <div class="mission">Destroy 10 drones<small>Reward: 100 credits</small></div>
+   <div class="mission">Survive 60 seconds<small>Reward: 150 credits</small></div>
+   <div class="mission">Score 500 points<small>Reward: 200 credits</small></div>
+  </section>
+  <section class="panel">
+   <div class="panel-title">GALAXY EVENT</div>
+   <b style="color:#e1c4ff">NEBULA INVASION</b>
+   <p class="small">Unknown forces detected in the outer galaxy.</p>
+   <div class="progress"><i style="width:65%"></i></div>
+   <p class="small">SECTOR THREAT: HIGH</p>
+  </section>
+  <section class="panel">
+   <div class="panel-title">QUICK ACCESS</div>
+   <button class="navbtn" onclick="openPanel('hangar')">✧ UPGRADE SHIP</button>
+   <button class="navbtn" onclick="openPanel('settings')">♫ AUDIO / SETTINGS</button>
+  </section>
+ </aside>
+</main>
+
+<footer class="bottom">
+ <span>SERVER: <b>LOCAL ARCADE</b></span>
+ <span>VERSION 1.0 • <b>BUILT BY ANSH KUMAR</b></span>
+</footer>
+
+<section class="screen" id="gameScreen">
+ <canvas id="gameCanvas"></canvas>
+ <div class="gamehud">
+  <div class="hudbox">SCORE: <span id="score">0</span><br>LEVEL: <span id="gameLevel">1</span></div>
+  <div class="hudbox">❤️ <span id="health">100</span>%<br>◈ <span id="gameCoins">0</span></div>
+  <div class="hudbox"><button onclick="pauseGame()">Ⅱ PAUSE</button></div>
+ </div>
+ <div id="mobileControls">
+  <div class="touchgroup">
+   <button class="touchbtn" id="left">◀</button>
+   <button class="touchbtn" id="right">▶</button>
+  </div>
+  <div class="touchgroup">
+   <button class="touchbtn" id="fire">✦</button>
+  </div>
+ </div>
+ <div class="gamecenter" id="pausePanel">
+  <div><h1>PAUSED</h1><p>Battle temporarily suspended</p>
+   <button class="action" onclick="resumeGame()">RESUME</button>
+   <button class="action" onclick="quitGame()">EXIT</button>
+  </div>
+ </div>
+ <div class="gamecenter" id="overPanel">
+  <div><h1 id="overTitle">MISSION OVER</h1>
+   <p>YOUR SCORE: <b id="finalScore">0</b></p>
+   <p>REWARDS: <b id="finalCoins">0</b> credits</p>
+   <button class="action" onclick="startGame()">PLAY AGAIN</button>
+   <button class="action" onclick="quitGame()">LOBBY</button>
+  </div>
+ </div>
+</section>
+
+<div class="modal" id="modal">
+ <div class="modalbox">
+  <button class="close" onclick="closePanel()">✕</button>
+  <div id="modalContent"></div>
+ </div>
+</div>
+</div>
+
+<script>
+/* STARFIELD */
+const starCanvas=document.getElementById('stars');
+const starCtx=starCanvas.getContext('2d');
+let stars=[];
+function resizeStars(){
+ starCanvas.width=innerWidth*devicePixelRatio;
+ starCanvas.height=innerHeight*devicePixelRatio;
+ starCtx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+ stars=Array.from({length:130},()=>({
+  x:Math.random()*innerWidth,y:Math.random()*innerHeight,
+  r:Math.random()*1.6+.3,s:Math.random()*.45+.1
+ }));
+}
+function drawStars(){
+ starCtx.clearRect(0,0,innerWidth,innerHeight);
+ stars.forEach(s=>{
+  s.y+=s.s;if(s.y>innerHeight)s.y=0;
+  starCtx.fillStyle='rgba(180,220,255,.8)';
+  starCtx.fillRect(s.x,s.y,s.r,s.r);
+ });
+ requestAnimationFrame(drawStars);
+}
+resizeStars();drawStars();
+addEventListener('resize',resizeStars);
+
+/* PLAYER SAVE DATA */
+let data={coins:500,crystals:20,xp:0,best:0,ship:0,upgrades:0,claimed:false};
+try{data={...data,...JSON.parse(localStorage.getItem('sfxSave')||'{}')}}catch(e){}
+function save(){
+ localStorage.setItem('sfxSave',JSON.stringify(data));
+ updateUI();
+}
+function updateUI(){
+ document.getElementById('coins').textContent=data.coins;
+ document.getElementById('crystals').textContent=data.crystals;
+ document.getElementById('xp').textContent=data.xp;
+ document.getElementById('level').textContent=Math.floor(data.xp/100)+1;
+ document.getElementById('xpbar').style.width=(data.xp%100)+'%';
+ document.getElementById('best').textContent=data.best;
+}
+updateUI();
+
+const ships=[
+ {name:'NOVA STRIKER',emoji:'🚀',price:0,desc:'FAST LIGHT FIGHTER'},
+ {name:'PHANTOM X',emoji:'🛸',price:300,desc:'ADVANCED STEALTH SHIP'},
+ {name:'TITAN GUARD',emoji:'🛰️',price:500,desc:'HEAVY DEFENCE CLASS'},
+ {name:'NEBULA RAY',emoji:'🚀',price:800,desc:'ELITE GALAXY EXPLORER'}
+];
+function selectShip(i){
+ if(i===data.ship){closePanel();return}
+ if(data.owned?.includes(i)){
+  data.ship=i;save();refreshShip();closePanel();return;
+ }
+ if(data.coins>=ships[i].price){
+  data.coins-=ships[i].price;
+  data.owned=data.owned||[];data.owned.push(i);
+  data.ship=i;save();refreshShip();closePanel();
+ }else alert('Not enough credits! Play battles to earn more.');
+}
+function refreshShip(){
+ let s=ships[data.ship];
+ document.getElementById('showShip').textContent=s.emoji;
+ document.getElementById('shipTitle').textContent=s.name;
+ document.getElementById('shipDescription').textContent=s.desc;
+}
+
+/* LOBBY PANELS */
+function showLobby(){
+ document.getElementById('modal').style.display='none';
+ document.getElementById('lobby').style.display='grid';
+}
+function closePanel(){document.getElementById('modal').style.display='none'}
+function openPanel(type){
+ const content=document.getElementById('modalContent');
+ let html='';
+ if(type==='hangar'){
+  html='<h2>🚀 STARSHIP HANGAR</h2><p>Select your spacecraft</p>';
+  ships.forEach((s,i)=>{
+   const owned=i===0||data.owned?.includes(i);
+   html+=`<button class="option" onclick="selectShip(${i})">
+   ${s.emoji} <b>${s.name}</b><br><small>${s.desc} • ${owned?'OWNED / SELECT':'◈ '+s.price+' CREDITS'}</small></button>`;
+  });
+  html+=`<p>SHIP POWER LEVEL: ${1+data.upgrades}</p>
+  <button class="action" onclick="upgradeShip()">UPGRADE SHIP • ${200+data.upgrades*100} ◈</button>`;
+ }
+ if(type==='missions'){
+  html='<h2>🎯 MISSIONS</h2><p>Complete these challenges in battle.</p>';
+  html+='<div class="option">DESTROY DRONES<br>Reward: 100 credits</div><div class="option">SURVIVE A BATTLE<br>Reward: 150 credits</div><div class="option">SCORE 500 POINTS<br>Reward: 200 credits</div>';
+ }
+ if(type==='rewards'){
+  html='<h2>🎁 DAILY REWARD</h2><p>Claim your free daily credits.</p>';
+  html+=`<button class="action" onclick="claimReward()">CLAIM 100 CREDITS</button>`;
+  html+='<p class="small">Daily reward is currently stored locally in this browser.</p>';
+ }
+ if(type==='achievements'){
+  html='<h2>🏆 ACHIEVEMENTS</h2>';
+  html+=`<div class="option">FIRST FLIGHT — Play your first battle</div>
+  <div class="option">STAR PILOT — Score 500 points<br>Best: ${data.best}</div>
+  <div class="option">SPACE COLLECTOR — Earn 1,000 credits</div>`;
+ }
+ if(type==='settings'){
+  html='<h2>⚙ SETTINGS</h2><p>Audio and game options</p>';
+  html+='<button class="option" onclick="toggleSound()">♫ SOUND: <span id="soundLabel">'+(soundOn?'ON':'OFF')+'</span></button>';
+  html+='<button class="option" onclick="toggleFullscreen()">⛶ FULLSCREEN</button>';
+  html+='<button class="option" onclick="resetSave()">RESET LOCAL PROGRESS</button>';
+ }
+ content.innerHTML=html;
+ document.getElementById('modal').style.display='flex';
+}
+function upgradeShip(){
+ let price=200+data.upgrades*100;
+ if(data.coins<price){alert('Not enough credits!');return}
+ data.coins-=price;data.upgrades++;save();
+ openPanel('hangar');
+}
+function claimReward(){
+ if(data.claimed){alert('Already claimed in this session!');return}
+ data.claimed=true;data.coins+=100;save();
+ alert('100 credits claimed!');closePanel();
+}
+function resetSave(){
+ if(confirm('Reset all your local progress?')){
+  localStorage.removeItem('sfxSave');location.reload();
+ }
+}
+let soundOn=false;
+function toggleSound(){
+ soundOn=!soundOn;
+ openPanel('settings');
+}
+function toggleFullscreen(){
+ if(!document.fullscreenElement)document.documentElement.requestFullscreen?.();
+ else document.exitFullscreen?.();
+}
+
+/* GAME ENGINE */
+const canvas=document.getElementById('gameCanvas');
+const ctx=canvas.getContext('2d');
+let W=0,H=0,running=false,paused=false,ended=false;
+let player,bullets,enemies,particles,gameStars;
+let score=0,health=100,gameCoin=0,frame=0,level=1;
+let keys={left:false,right:false,fire:false};
+let lastShot=0,boss=null;
+function resizeGame(){
+ const rect=canvas.getBoundingClientRect();
+ canvas.width=rect.width*devicePixelRatio;
+ canvas.height=rect.height*devicePixelRatio;
+ ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+ W=rect.width;H=rect.height;
+}
+function startGame(){
+ document.getElementById('modal').style.display='none';
+ document.getElementById('lobby').style.display='none';
+ document.getElementById('gameScreen').style.display='block';
+ document.getElementById('pausePanel').style.display='none';
+ document.getElementById('overPanel').style.display='none';
+ document.getElementById('mobileControls').style.display='flex';
+ resizeGame();
+ player={x:W/2,y:H-75,w:30,h:38,speed:6};
+ bullets=[];enemies=[];particles=[];gameStars=[];
+ score=0;health=100;gameCoin=0;frame=0;level=1;boss=null;
+ gameStars=Array.from({length:75},()=>({x:Math.random()*W,y:Math.random()*H,s:Math.random()*2+.5}));
+ running=true;paused=false;ended=false;
+ updateHUD();requestAnimationFrame(loop);
+}
+function updateHUD(){
+ document.getElementById('score').textContent=score;
+ document.getElementById('health').textContent=Math.max(0,health);
+ document.getElementById('gameCoins').textContent=gameCoin;
+ document.getElementById('gameLevel').textContent=level;
+}
+function drawShip(x,y){
+ ctx.save();ctx.translate(x,y);
+ ctx.shadowBlur=20;ctx.shadowColor='#46eaff';
+ ctx.fillStyle='#6feaff';
+ ctx.beginPath();ctx.moveTo(0,-22);ctx.lineTo(17,17);
+ ctx.lineTo(0,10);ctx.lineTo(-17,17);ctx.closePath();ctx.fill();
+ ctx.fillStyle='#b46bff';ctx.beginPath();
+ ctx.moveTo(-5,12);ctx.lineTo(0,27+Math.random()*7);ctx.lineTo(5,12);ctx.fill();
+ ctx.fillStyle='#172d63';ctx.beginPath();
+ ctx.arc(0,-3,5,0,Math.PI*2);ctx.fill();
+ ctx.restore();
+}
+function drawEnemy(e){
+ ctx.save();ctx.translate(e.x,e.y);
+ ctx.shadowBlur=15;ctx.shadowColor='#ff48db';
+ ctx.fillStyle=e.boss?'#c34aff':'#f14fbd';
+ ctx.beginPath();ctx.moveTo(0,16);ctx.lineTo(22,-10);
+ ctx.lineTo(0,-4);ctx.lineTo(-22,-10);ctx.closePath();ctx.fill();
+ ctx.fillStyle='#ffeaff';ctx.fillRect(-4,-3,8,4);
+ ctx.restore();
+}
+function spawnEnemy(){
+ const bossNow=score>0&&score%1200<25&&!boss;
+ if(bossNow){
+  boss={x:W/2,y:75,hp:20+level*5,max:20+level*5};
+  enemies.push({x:boss.x,y:boss.y,hp:boss.hp,boss:true,speed:1.1});
+ }else{
+  enemies.push({x:25+Math.random()*(W-50),y:-25,hp:1,boss:false,speed:1.3+level*.22});
+ }
+}
+function explosion(x,y,color){
+ for(let i=0;i<12;i++){
+  particles.push({x,y,vx:(Math.random()-.5)*6,vy:(Math.random()-.5)*6,life:25,color});
+ }
+}
+function drawGameBackground(){
+ ctx.fillStyle='#030713';ctx.fillRect(0,0,W,H);
+ gameStars.forEach(s=>{
+  s.y+=s.s;if(s.y>H){s.y=0;s.x=Math.random()*W}
+  ctx.fillStyle='#a7dfff';ctx.fillRect(s.x,s.y,1.5,1.5);
+ });
+}
+function loop(){
+ if(!running||paused)return;
+ frame++;
+ drawGameBackground();
+ if(keys.left)player.x-=player.speed;
+ if(keys.right)player.x+=player.speed;
+ player.x=Math.max(20,Math.min(W-20,player.x));
+ if(keys.fire&&frame-lastShot>12){
+  bullets.push({x:player.x,y:player.y-23,s:9});
+  lastShot=frame;
+ }
+ if(frame%Math.max(30,85-level*5)===0)spawnEnemy();
+ if(score>=1000*level)level++;
+ bullets.forEach(b=>b.y-=b.s);
+ bullets=bullets.filter(b=>b.y>-10);
+ enemies.forEach(e=>{
+  e.y+=e.speed;
+  if(e.boss)e.x=W/2+Math.sin(frame*.025)*W*.25;
+ });
+ for(let i=enemies.length-1;i>=0;i--){
+  let e=enemies[i];
+  for(let j=bullets.length-1;j>=0;j--){
+   let b=bullets[j];
+   if(Math.abs(b.x-e.x)<22&&Math.abs(b.y-e.y)<23){
+    bullets.splice(j,1);e.hp--;explosion(b.x,b.y,'#56eaff');
+    if(e.hp<=0){
+     score+=e.boss?500:50;gameCoin+=e.boss?100:10;
+     explosion(e.x,e.y,'#d65aff');
+     if(e.boss)boss=null;
+     enemies.splice(i,1);
+    }
+    break;
+   }
+  }
+  if(enemies[i]&&e.y>H-80&&Math.abs(e.x-player.x)<30){
+   health-=e.boss?20:12;explosion(e.x,e.y,'#ff55aa');
+   if(e.boss)boss=null;
+   enemies.splice(i,1);
+  }else if(enemies[i]&&e.y>H+30)enemies.splice(i,1);
+ }
+ particles.forEach(p=>{
+  p.x+=p.vx;p.y+=p.vy;p.life--;
+  ctx.globalAlpha=Math.max(0,p.life/25);
+  ctx.fillStyle=p.color;ctx.fillRect(p.x,p.y,3,3);
+ });
+ ctx.globalAlpha=1;
+ particles=particles.filter(p=>p.life>0);
+ bullets.forEach(b=>{
+  ctx.shadowBlur=12;ctx.shadowColor='#42eaff';
+  ctx.fillStyle='#7ffaff';ctx.fillRect(b.x-2,b.y,4,13);
+ });
+ ctx.shadowBlur=0;
+ enemies.forEach(e=>{
+  drawEnemy(e);
+  if(e.boss){
+   ctx.fillStyle='#ff4ad5';ctx.fillRect(W/2-60,20,120,5);
+   ctx.fillStyle='#61eaff';ctx.fillRect(W/2-60,20,120*e.hp/e.max,5);
+  }
+ });
+ drawShip(player.x,player.y);
+ updateHUD();
+ if(health<=0){endGame();return}
+ requestAnimationFrame(loop);
+}
+function endGame(){
+ running=false;ended=true;
+ const reward=Math.floor(score/30)+gameCoin;
+ data.coins+=reward;data.xp+=Math.floor(score/10);
+ data.best=Math.max(data.best,score);save();
+ document.getElementById('finalScore').textContent=score;
+ document.getElementById('finalCoins').textContent=reward;
+ document.getElementById('overPanel').style.display='flex';
+}
+function pauseGame(){
+ if(!running)return;paused=true;
+ document.getElementById('pausePanel').style.display='flex';
+}
+function resumeGame(){
+ document.getElementById('pausePanel').style.display='none';
+ paused=false;requestAnimationFrame(loop);
+}
+function quitGame(){
+ running=false;paused=false;
+ document.getElementById('gameScreen').style.display='none';
+ document.getElementById('mobileControls').style.display='none';
+ document.getElementById('lobby').style.display='grid';
+}
+
+/* KEYBOARD CONTROLS */
+addEventListener('keydown',e=>{
+ if(['ArrowLeft','ArrowRight',' ','a','d','A','D'].includes(e.key))e.preventDefault();
+ if(e.key==='ArrowLeft'||e.key==='a'||e.key==='A')keys.left=true;
+ if(e.key==='ArrowRight'||e.key==='d'||e.key==='D')keys.right=true;
+ if(e.key===' ')keys.fire=true;
+ if(e.key==='Escape'&&running)paused?resumeGame():pauseGame();
+});
+addEventListener('keyup',e=>{
+ if(e.key==='ArrowLeft'||e.key==='a'||e.key==='A')keys.left=false;
+ if(e.key==='ArrowRight'||e.key==='d'||e.key==='D')keys.right=false;
+ if(e.key===' ')keys.fire=false;
+});
+function bindTouch(id,key){
+ const el=document.getElementById(id);
+ el.addEventListener('pointerdown',e=>{e.preventDefault();keys[key]=true;el.setPointerCapture(e.pointerId)});
+ ['pointerup','pointercancel','lostpointercapture'].forEach(ev=>
+  el.addEventListener(ev,()=>keys[key]=false));
+}
+bindTouch('left','left');bindTouch('right','right');bindTouch('fire','fire');
+refreshShip();
+</script>
+</body>
+</html>
